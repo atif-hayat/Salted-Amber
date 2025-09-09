@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Salted Amber Restaurant</title>
+          <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+     /* css for nav bar  */
+      body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+.navbar{
+  opacity: 0.8;
+}
+    /* Navbar styling */
+    .navbar-nav .nav-link {
+      font-size: 1.1rem;
+      padding: 0.5rem 1rem;
+      transition: color 0.2s;
+    }
+    .navbar-nav .nav-link:hover {
+      color: #ff8c00 ; /* Bootstrap primary color */
+    }
+ .navbar-brand {
+  font-weight: 700;
+  font-style: italic;
+  font-size: 1.6rem;
+  color: #d2691e;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+  letter-spacing: 1px;
+}
+    .navbar-brand:hover {
+      color: #b55c16;
+      text-decoration: none;
+    }
+    /* Buttons */
+    .btn-custom {
+      font-size: 1rem;
+      padding: 0.4rem 0.9rem;
+      transition: opacity 0.2s;
+    }
+    .btn-custom:hover {
+      opacity: 0.85;
+    }
+    /* Login */
+.btn-login {
+  background-color: #ff8c00;
+  color: #fff;
+  border: none;
+  transition: all 0.3s;
+}
+.btn-login:hover {
+  background-color: #ff6347;
+  transform: scale(1.05);
+}
+/* Sign Up */
+.btn-signup {
+  background: linear-gradient(45deg, #ff6347, #ff8c00);
+  color: #fff;
+  border: none;
+  transition: all 0.3s;
+ 
+
+
+}
+.btn-signup:hover {
+  background:linear-gradient(45deg, #ff8c00, #ff6347);
+  box-shadow: 0 0 12px rgba(255,99,71,0.6);
+  transform: translateY(-2px);
+}
+
+/* Order Now */
+.btn-order {
+  background-color: #28a745;
+  color: #fff;
+  border: none;
+  transition: all 0.3s;
+}
+.btn-order:hover {
+  background-color:#218838;
+  transform: scale(1.1);
+}
+/* Navbar spacing on large screens */
+@media (min-width: 992px) {
+  .navbar-nav {
+    gap: 1.5rem; /* This creates space between menu items */
+  }
+  .d-flex.align-items-center {
+    gap: 1rem; /* This creates space between the buttons */
+  }
+}
+/* end of navbar css  */
+  /* Brand/theme */
+  .sa-about {
+    /* Light, clean base */
+    --sa-bg: #ffffff;
+    --sa-surface: #ffffff;
+    --sa-surface-2: #faf7f3; /* subtle warm off‑white */
+
+    /* Text */
+    --sa-text: #1f2937;   /* slate‑800 */
+    --sa-muted: #6b7280;  /* slate‑500 */
+
+    /* Warm palette */
+    --sa-gold: #daa520;
+    --sa-orange: #ff8c00;  /* primary */
+    --sa-tomato: #ff6347;  /* secondary */
+    --sa-brown: #d2691e;
+
+    /* Map onto existing variable names used in the layout */
+    --sa-amber-300: var(--sa-gold);
+    --sa-amber-400: var(--sa-orange);
+    --sa-amber-500: var(--sa-brown);
+    --sa-accent: linear-gradient(135deg, var(--sa-orange) 0%, var(--sa-tomato) 100%);
+    --sa-ring: rgba(255, 140, 0, 0.35);
+
+    /* Radius/shadows/spacing/typescale */
+    --sa-radius: 16px;
+    --sa-radius-sm: 12px;
+    --sa-shadow-1: 0 10px 30px rgba(0,0,0,0.08);
+    --sa-shadow-2: 0 6px 20px rgba(0,0,0,0.07);
+    --sa-shadow-3: 0 2px 10px rgba(0,0,0,0.06);
+
+    --sa-max: 1200px;
+    --sa-gap: clamp(1rem, 1.5vw, 1.5rem);
+    --sa-pad: clamp(1rem, 2vw, 2rem);
+
+    --sa-h1: clamp(2.2rem, 2.2rem + 2vw, 3.4rem);
+    --sa-h2: clamp(1.6rem, 1.2rem + 1.8vw, 2.3rem);
+    --sa-h3: clamp(1.2rem, 1rem + 0.9vw, 1.4rem);
+    --sa-lead: clamp(1rem, 0.9rem + 0.6vw, 1.25rem);
+  }
+
+  .sa-about {
+    color: var(--sa-text);
+    background:
+      radial-gradient(1200px 800px at 10% -10%, rgba(255,140,0,0.06), transparent 55%),
+      radial-gradient(900px 600px at 100% 10%, rgba(255,99,71,0.06), transparent 55%),
+      var(--sa-bg);
+    font-family: "Segoe UI", Tahoma, Verdana, sans-serif;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+  /* Serif accents for logo/footer if you add them later */
+  .sa-logo, .sa-footer { font-family: Georgia, "Times New Roman", serif; }
+
+  .sa-about .container { width: min(var(--sa-max), 92vw); margin-inline: auto; }
+  .sa-about img { max-width: 100%; display: block; }
+
+  /* Buttons */
+  .sa-btn {
+    --_bg: var(--sa-surface-2);
+    --_fg: var(--sa-text);
+    display: inline-flex; align-items: center; gap: .55rem;
+    padding: .8rem 1.1rem;
+    border-radius: 12px;
+    border: 1px solid #eaeaea;
+    background: var(--_bg); color: var(--_fg);
+    text-decoration: none; font-weight: 600;
+    box-shadow: var(--sa-shadow-3);
+    transition: transform .15s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease;
+  }
+  .sa-btn:hover { transform: translateY(-1px); box-shadow: var(--sa-shadow-2); }
+  .sa-btn.primary { background: var(--sa-accent); color: #ffffff; border-color: transparent; }
+  .sa-btn.ghost { background: #ffffff; border-color: #efefef; }
+  .sa-btn svg { width: 18px; height: 18px; }
+
+  /* Sections */
+  .sa-section { padding: clamp(2rem, 5vw, 4rem) 0; }
+  .sa-title { font-size: var(--sa-h2); margin: 0 0 .6rem; letter-spacing: -0.01em; }
+  .sa-section .intro { max-width: 62ch; color: var(--sa-muted); }
+  .sa-panel {
+    background: var(--sa-surface);
+    border: 1px solid #eee;
+    border-radius: var(--sa-radius);
+    padding: clamp(1rem, 3vw, 1.8rem);
+    box-shadow: var(--sa-shadow-1);
+  }
+  .muted { color: var(--sa-muted); }
+
+  /* Hero (light overlay for readability with dark text) */
+  .sa-hero { position: relative; isolation: isolate; min-height: 68vh; display: grid; place-items: center; padding: min(12vh, 8rem) 0; }
+  .sa-hero .bg { position: absolute; inset: 0; z-index: -1; overflow: hidden; border-radius: 0 0 var(--sa-radius) var(--sa-radius); }
+  .sa-hero .bg::after {
+    content: "";
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.7), rgba(255,255,255,0.92));
+  }
+  .sa-hero .bg img { width: 100%; height: 100%; object-fit: cover; filter: saturate(1.05) contrast(0.95); transform: scale(1.02); }
+  .sa-hero .content { text-align: center; padding: 0 var(--sa-pad); }
+  .sa-hero .kicker {
+    display: inline-block; letter-spacing: .14em; font-size: .8rem; text-transform: uppercase;
+    color: var(--sa-gold); background: rgba(218,165,32,0.12);
+    border: 1px solid rgba(218,165,32,0.35); border-radius: 999px;
+    padding: .35rem .7rem; margin-bottom: .9rem;
+  }
+  .sa-hero h1 { font-size: var(--sa-h1); line-height: 1.08; margin: 0 0 .7rem; letter-spacing: -0.015em; }
+  .sa-hero p.lead { font-size: var(--sa-lead); color: var(--sa-muted); margin: 0 auto 1.4rem; max-width: 52ch; }
+  .sa-hero .cta { display: inline-flex; gap: .7rem; flex-wrap: wrap; justify-content: center; }
+
+  /* Split/story */
+  .sa-split { display: grid; grid-template-columns: 1.1fr .9fr; gap: var(--sa-gap); }
+  @media (max-width: 900px) { .sa-split { grid-template-columns: 1fr; } }
+
+  .sa-stats { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: .8rem; margin-top: 1rem; }
+  @media (max-width: 600px) { .sa-stats { grid-template-columns: 1fr 1fr; } }
+  .sa-stat {
+    background: #fff7ed; /* warm tint */
+    border: 1px solid #f3e7db;
+    padding: .9rem; border-radius: 12px; text-align: center;
+  }
+  .sa-stat .num { font-weight: 800; font-size: 1.3rem; color: var(--sa-brown); }
+  .sa-stat .label { font-size: .85rem; color: var(--sa-muted); }
+
+  /* Beliefs grid */
+  .sa-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: var(--sa-gap); }
+  @media (max-width: 1000px) { .sa-grid { grid-template-columns: repeat(2,1fr); } }
+  @media (max-width: 560px) { .sa-grid { grid-template-columns: 1fr; } }
+  .sa-card { background: var(--sa-surface); border: 1px solid #eee; border-radius: var(--sa-radius); padding: clamp(1rem, 2.5vw, 1.4rem); box-shadow: var(--sa-shadow-2); }
+  .sa-icon { width: 42px; height: 42px; border-radius: 10px; display: grid; place-items: center; background: rgba(255,140,0,0.12); border: 1px solid rgba(255,140,0,0.35); margin-bottom: .7rem; color: var(--sa-orange); }
+  .sa-card h3 { font-size: var(--sa-h3); margin: 0 0 .35rem; }
+  .sa-card p { color: var(--sa-muted); margin: 0; }
+
+  /* Chef */
+  .sa-chef { display: grid; gap: var(--sa-gap); grid-template-columns: .9fr 1.1fr; align-items: center; }
+  @media (max-width: 900px) { .sa-chef { grid-template-columns: 1fr; } }
+  .sa-chef .photo { position: relative; border-radius: var(--sa-radius); overflow: hidden; border: 1px solid #eee; box-shadow: var(--sa-shadow-1); }
+  .sa-chef .photo img { width: 100%; height: 100%; object-fit: cover; }
+  .sa-chef .badge { position: absolute; bottom: 12px; left: 12px; background: rgba(255,255,255,0.85); backdrop-filter: blur(6px); border: 1px solid #eee; color: var(--sa-brown); padding: .4rem .6rem; border-radius: 999px; font-size: .8rem; }
+  .sa-quote { font-size: 1.05rem; color: var(--sa-muted); border-left: 3px solid var(--sa-orange); padding-left: .9rem; margin: .8rem 0 0; }
+
+  /* Team */
+  .sa-team { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: var(--sa-gap); }
+  @media (max-width: 1000px) { .sa-team { grid-template-columns: repeat(2,1fr); } }
+  @media (max-width: 600px) { .sa-team { grid-template-columns: 1fr; } }
+  .sa-member { background: var(--sa-surface); border: 1px solid #eee; border-radius: var(--sa-radius); overflow: hidden; box-shadow: var(--sa-shadow-2); }
+  .sa-member .head { position: relative; aspect-ratio: 4/3; overflow: hidden; }
+  .sa-member .head img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.02); transition: transform .6s ease; }
+  .sa-member:hover .head img { transform: scale(1.06); }
+  .sa-member .body { padding: 1rem; }
+  .sa-member .name { margin: 0 0 .2rem; font-weight: 700; }
+  .sa-member .role { margin: 0 0 .4rem; font-size: .9rem; color: var(--sa-orange); }
+  .sa-member p { margin: 0; color: var(--sa-muted); }
+
+  /* Dishes */
+  .sa-dishes { gap: var(--sa-gap); }
+  .dish { display: grid; grid-template-columns: 120px 1fr; gap: .9rem; align-items: center; background: var(--sa-surface); border: 1px solid #eee; border-radius: 14px; padding: .7rem; }
+  @media (max-width: 560px) { .dish { grid-template-columns: 1fr; } }
+  .dish img { width: 100%; height: 100px; object-fit: cover; border-radius: 10px; }
+  .dish h4 { margin: 0 0 .15rem; }
+  .dish p { margin: 0; color: var(--sa-muted); }
+  .dish .tag { display: inline-block; font-size: .75rem; color: #ffffff; background: var(--sa-accent); border-radius: 999px; padding: .25rem .5rem; margin-left: .5rem; vertical-align: middle; }
+
+  /* Gallery */
+  .sa-gallery { display: grid; grid-template-columns: repeat(6, 1fr); gap: .5rem; }
+  .sa-gallery .g { position: relative; overflow: hidden; border-radius: 12px; border: 1px solid #eee; }
+  .sa-gallery .g img { height: 100%; width: 100%; object-fit: cover; transform: scale(1.02); transition: transform .6s ease; }
+  .sa-gallery .g:hover img { transform: scale(1.06); }
+  .span-2 { grid-column: span 2; grid-row: span 2; min-height: 260px; }
+  .span-1 { grid-column: span 2; min-height: 140px; }
+  @media (max-width: 800px) {
+    .sa-gallery { grid-template-columns: repeat(2, 1fr); }
+    .span-2, .span-1 { grid-column: auto; grid-row: auto; min-height: 160px; }
+  }
+
+  /* Timeline */
+  .sa-timeline { position: relative; padding-left: 1rem; }
+  .sa-timeline::before { content: ""; position: absolute; left: 10px; top: .3rem; bottom: .3rem; width: 2px; background: linear-gradient(var(--sa-orange), rgba(255,140,0,0.25)); }
+  .sa-time { position: relative; margin-left: 1.2rem; padding: .4rem 0 .9rem; }
+  .sa-time::before { content: ""; position: absolute; left: -1.2rem; top: .4rem; width: 12px; height: 12px; border-radius: 999px; background: var(--sa-accent); border: 2px solid #fff; box-shadow: 0 0 0 2px rgba(255,140,0,0.25); }
+  .sa-time .year { font-weight: 800; color: var(--sa-orange); }
+  .sa-time p { margin: .2rem 0 0; color: var(--sa-muted); }
+
+  /* Press/testimonials */
+  .sa-press { display: grid; grid-template-columns: repeat(3,1fr); gap: var(--sa-gap); }
+  @media (max-width: 900px) { .sa-press { grid-template-columns: 1fr; } }
+  .sa-quote-card { background: var(--sa-surface); border: 1px solid #eee; border-radius: var(--sa-radius); padding: clamp(1rem, 2.2vw, 1.4rem); }
+  .sa-quote-card blockquote { margin: 0; color: var(--sa-text); font-size: 1.02rem; }
+  .sa-quote-card .from { margin-top: .6rem; color: var(--sa-muted); font-size: .9rem; }
+
+  /* Location & Hours */
+  .sa-loc { display: grid; grid-template-columns: 1.1fr .9fr; gap: var(--sa-gap); align-items: start; }
+  @media (max-width: 900px) { .sa-loc { grid-template-columns: 1fr; } }
+  .sa-status {
+    display: inline-flex; align-items: center; gap: .4rem;
+    font-weight: 700; color: #ffffff; background: var(--sa-accent);
+    border-radius: 999px; padding: .35rem .7rem; border: 1px solid rgba(0,0,0,0.06);
+  }
+  .sa-hours-list { list-style: none; padding: 0; margin: .8rem 0 0; }
+  .sa-hours-list li {
+    display: grid; grid-template-columns: 1fr auto; gap: 1rem;
+    padding: .55rem .7rem; border-radius: 10px; border: 1px solid #eee;
+    background: #fff;
+  }
+  .sa-hours-list li.today { outline: 2px solid var(--sa-orange); background: #fff2e6; }
+  .sa-hours-list .day { color: var(--sa-text); font-weight: 600; }
+  .sa-hours-list .time { color: var(--sa-muted); }
+  .sa-map {
+    position: relative; overflow: hidden; border-radius: var(--sa-radius); border: 1px solid #eee;
+    box-shadow: var(--sa-shadow-1); aspect-ratio: 4/3; background: #f6f6f6;
+  }
+  .sa-map iframe, .sa-map img { width: 100%; height: 100%; border: 0; display: block; object-fit: cover; }
+
+  /* Reveal on scroll */
+  [data-reveal] { opacity: 0; transform: translateY(12px); transition: opacity .6s ease, transform .6s ease; }
+  .is-visible { opacity: 1; transform: translateY(0); }
+  @media (prefers-reduced-motion: reduce) { [data-reveal] { opacity: 1 !important; transform: none !important; } }
+  .footer-section {
+  background: linear-gradient(135deg, #fffaf0, #fef6ec);
+  color: #444;
+  border-top: 5px solid #ff8c00;
+  border-radius: 20px 20px 0 0;
+}
+
+/* Logo */
+.footer-logo {
+  font-family: 'Georgia', serif;
+  font-weight: 900;
+  font-size: 2rem;
+  color: #d2691e;
+}
+
+/* Footer Titles */
+.footer-title {
+  font-family: 'Georgia', serif;
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: #d2691e;
+  margin-bottom: 1rem;
+}
+
+/* Links */
+.footer-section a {
+  color: #444;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+.footer-section a:hover {
+  color: #ff6347;
+  transform: translateX(3px);
+}
+
+/* Quick Links List */
+.quick-links li {
+  margin-bottom: 0.5rem;
+}
+
+/* Social Links Vertical (just icons, no background) */
+/* Elegant Vertical Footer Icons */
+.social-links-vertical a {
+  font-size: 1.8rem; /* decent size */
+  color: #d2691e; /* matches your logo color */
+  margin-bottom: 10px; /* vertical spacing */
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+/* Subtle underline glow on hover */
+.social-links-vertical a::after {
+  content: '';
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  bottom: -5px;
+  left: 0;
+  background: linear-gradient(90deg, #ff8c00, #ff6347);
+  transition: width 0.3s ease;
+}
+
+.social-links-vertical a:hover::after {
+  width: 100%;
+}
+
+.social-links-vertical a:hover {
+  color: #ff6347; /* hover color change */
+  transform: translateX(5px);
+}
+
+/* Newsletter Input */
+.footer-section input.form-control {
+  border-radius: 50px;
+  border: 1px solid #ff8c00;
+  padding: 10px 20px;
+  box-shadow: 0 4px 10px rgba(255,140,50,0.2);
+  transition: all 0.3s ease;
+}
+.footer-section input.form-control:focus {
+  outline: none;
+  border-color: #ff6347;
+  box-shadow: 0 6px 15px rgba(255,100,50,0.4);
+}
+
+/* Newsletter Button */
+.btn-footer {
+  background: linear-gradient(45deg, #ff8c00, #ff6347);
+  color: #fff;
+  border-radius: 50px;
+  border: none;
+  font-weight: 700;
+  padding: 10px 28px;
+  box-shadow: 0 6px 20px rgba(255,140,50,0.5);
+  transition: all 0.3s ease;
+}
+.btn-footer:hover {
+  background: linear-gradient(45deg, #ff6347, #ff8c00);
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 10px 30px rgba(255,140,50,0.7);
+}
+/* Copyright Text */
+.footer-section .text-center.small {
+  margin-top: 10px;  /* reduce space above */
+  margin-bottom: 0;  /* remove extra bottom space */
+}
+.footer-section {
+  position: relative; /* already present */
+  padding-bottom: 10px; /* reduce space at bottom */
+}
+
+.footer-section .text-center.small {
+  position: absolute;
+  bottom: 20px; /* adjust as needed */
+  left: 0;
+  width: 100%;
+  margin: 0;
+}
+
+/* Responsive */
+@media(max-width: 768px) {
+  .footer-section .row > div {
+    text-align: center !important;
+  }
+  .social-links-vertical {
+    flex-direction: row !important;
+    justify-content: center;
+    gap: 15px;
+  }
+}
+/* Order Now modal (menu, steps, cart) */
+#orderModal .modal-dialog { max-width: 1100px; }
+#orderModal .modal-header {
+  background: linear-gradient(45deg, #ff8c00, #ff6347);
+  color: #fff;
+}
+.order-steps { display:flex; align-items:center; gap:.6rem; margin-bottom: .8rem; }
+.order-steps .step { display:flex; align-items:center; gap:.5rem; color:#6b7280; font-weight:600; }
+.order-steps .circle { width:28px; height:28px; border-radius:50%; display:grid; place-items:center; background:#eee; color:#555; font-weight:800; }
+.order-steps .step.active .circle { background:#ff8c00; color:#fff; }
+.order-steps .step.done .circle { background:#28a745; color:#fff; }
+.order-steps .line { flex:1; height:2px; background:#eee; }
+
+.order-search { background:#fff; border:1px solid #eee; border-radius:12px; padding:.5rem .7rem; display:flex; align-items:center; gap:.5rem; }
+.order-search input { border:0; outline:0; width:100%; }
+
+.order-menu-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.9rem; }
+@media (max-width:700px){ .order-menu-grid { grid-template-columns:1fr; } }
+
+.order-card { display:grid; grid-template-columns:110px 1fr; gap:.7rem; border:1px solid #eee; border-radius:14px; overflow:hidden; background:#fff; }
+.order-card .img { min-height:90px; background:#f6f6f6; }
+.order-card img { width:100%; height:100%; object-fit:cover; display:block; }
+.order-card .info { padding:.7rem; display:grid; gap:.35rem; }
+.order-card h5 { margin:0; display:flex; align-items:baseline; justify-content:space-between; gap:.5rem; }
+.order-price { color:#d2691e; font-weight:700; }
+.order-card p { margin:0; color:#6b7280; }
+.order-actions { display:flex; align-items:center; gap:.5rem; }
+
+.qty-control { display:inline-flex; align-items:center; gap:.5rem; border:1px solid #eee; border-radius:10px; padding:.25rem; background:#fff2e6; }
+.qty-control button { width:28px; height:28px; border-radius:8px; border:1px solid #eee; background:#fff; cursor:pointer; color:#ff8c00; font-weight:800; line-height:1; }
+.qty-control .q { min-width:1.25rem; text-align:center; font-weight:700; }
+
+.order-cart { border:1px solid #eee; border-radius:14px; padding:.8rem; background:#fff; display:grid; gap:.6rem; align-content:start; }
+.order-cart h5 { margin:0; }
+.order-cart-empty { color:#6b7280; }
+.order-cart-list { list-style:none; padding:0; margin:0; display:grid; gap:.5rem; }
+.order-cart-item { display:grid; grid-template-columns:1fr auto auto; gap:.5rem; align-items:center; }
+.order-cart-item .name { font-weight:600; }
+.order-cart-item .line { color:#6b7280; font-size:.9rem; }
+.order-remove { background:transparent; border:0; color:#ff8c00; cursor:pointer; font-weight:700; }
+.order-total { display:flex; align-items:center; justify-content:space-between; font-weight:800; border-top:1px dashed #eee; padding-top:.6rem; }
+
+.step-pane { margin-top:.6rem; }
+</style>
+</head>
+<body>
+    
+  <!-- start of nav  -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm sticky-top">
+  <div class="container-fluid">
+    <!-- Restaurant Name -->
+    <a class="navbar-brand" href="#">Salted Amber</a>
+    <!-- Toggler for mobile -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarContent">  
+      <!-- Left menu -->
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="menu.html">Menu</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">More</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#">Gallery</a></li>
+            <li><a class="dropdown-item" href="#">Events</a></li>
+            <li><a class="dropdown-item" href="#">Reviews</a></li>
+          </ul>
+        </li>
+      </ul>
+      <!-- Right side buttons -->
+      <div class="d-flex align-items-center gap-2">
+ 
+  <a href="#" class="btn btn-login btn-custom" data-bs-toggle="modal" data-bs-target="#loginModal">
+  Login
+</a>
+ <a href="#" class="btn btn-signup btn-custom" data-bs-toggle="modal" data-bs-target="#signupModal">
+  Sign Up
+</a>
+ <a href="#" class="btn btn-order btn-custom" data-bs-toggle="modal" data-bs-target="#orderModal">
+  Order Now
+</a>
+</div>
+    </div>
+  </div>
+</nav>
+<main class="sa-about" role="main" aria-label="About Salted Amber">
+  <!-- Hero -->
+  <section class="sa-hero">
+    <div class="bg" aria-hidden="true">
+      <img src="images/after special offer img.jpg" alt="">
+    </div>
+    <div class="content container">
+      <span class="kicker" data-reveal>Wood‑Fired Coastal Kitchen</span>
+      <h1 data-reveal>About Salted Amber</h1>
+      <p class="lead" data-reveal>Where sea-kissed ingredients meet the warmth of flame. Bright, smoky plates and easygoing hospitality—rooted in seasonality and nearby shores.</p>
+      <div class="cta" data-reveal>
+        <a class="sa-btn primary" href="#reserve" aria-label="Reserve a table">
+          <!-- flame icon -->
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M13.5 2.5s1 3-1.5 5.5S9 12 9 14.5 10.8 19 14 19s6-2.3 6-6.1S16 7 16 4c0-1.1-1.5-1.5-2.5-1.5Z"
+                  stroke="#ffffff" stroke-width="1.6" fill="#ffffff" opacity=".0"/>
+            <path d="M12 3s2 3-1 6-3 5-3 7a6 6 0 0 0 12 0c0-4-5-6-5-10 0-1.3-1.5-2.3-3-3Z"
+                  fill="rgba(255,255,255,.25)" stroke="#ffffff" stroke-width="1.2"/>
+          </svg>
+          Reserve a table
+        </a>
+        <a class="sa-btn ghost" href="menu.html" aria-label="View menu">
+          <!-- menu icon -->
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 7h16M4 12h12M4 17h16" stroke="var(--sa-orange)" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          View menu
+        </a>
+      </div>
+    </div>
+  </section>
+<!-- Login Modal (dummy) -->
+<div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header border-0" style="border-top: 4px solid var(--sa-orange, #ff8c00);">
+        <h5 class="modal-title" id="loginModalLabel">Login</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <p class="text-muted mb-3">Demo only — form won’t submit.</p>
+        <form id="loginForm">
+          <div class="mb-3">
+            <label class="form-label" for="loginEmail">Email</label>
+            <input class="form-control" type="email" id="loginEmail" placeholder="you@example.com" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="loginPass">Password</label>
+            <input class="form-control" type="password" id="loginPass" placeholder="••••••••" required>
+          </div>
+          <div class="d-flex justify-content-end gap-2">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+            <!-- Uses your orange login style -->
+            <button type="submit" class="btn btn-login">Sign in</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Signup Modal (dummy) -->
+<div class="modal fade" id="signupModal" tabindex="-1" aria-labelledby="signupModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header border-0" style="border-top: 4px solid var(--sa-tomato, #ff6347);">
+        <h5 class="modal-title" id="signupModalLabel">Create account</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <p class="text-muted mb-3">Demo only — form won’t submit.</p>
+        <form id="signupForm">
+          <div class="mb-3">
+            <label class="form-label" for="signupName">Full name</label>
+            <input class="form-control" type="text" id="signupName" placeholder="Your name" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="signupEmail">Email</label>
+            <input class="form-control" type="email" id="signupEmail" placeholder="you@example.com" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="signupPass">Password</label>
+            <input class="form-control" type="password" id="signupPass" placeholder="Create a password" required>
+          </div>
+          <div class="d-flex justify-content-end gap-2">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+            <!-- Uses your gradient signup style -->
+            <button type="submit" class="btn btn-signup">Sign up</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+  <!-- Our Story + Beliefs -->
+  <section class="sa-section">
+    <div class="container sa-split">
+      <div class="sa-panel" data-reveal>
+        <h2 class="sa-title">Our Story</h2>
+        <p class="intro">Salted Amber was born from late-night fires on the shoreline—friends, good music, and the kind of food that makes time slow down. We chase those moments on every plate: bright acidity, smoke-kissed depth, and produce that tastes like where it’s from.</p>
+        <p class="intro" style="margin-top:.7rem">We work directly with small boats, coastal farms, and foragers across our region. The closer the origin, the louder the flavor—so we keep it local, seasonal, and cooked over live fire.</p>
+        <div class="sa-stats" aria-label="Key stats">
+          <div class="sa-stat"><div class="num">Est. 2018</div><div class="label">Neighborhood staple</div></div>
+          <div class="sa-stat"><div class="num">90% local</div><div class="label">Within 100 miles</div></div>
+          <div class="sa-stat"><div class="num">700°</div><div class="label">Wood‑fired hearth</div></div>
+        </div>
+      </div>
+      <div class="sa-panel" data-reveal>
+        <h2 class="sa-title">What we believe</h2>
+        <div class="sa-grid">
+          <div class="sa-card">
+            <div class="sa-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+                <path d="M20 4c-9 0-14 5-14 10 0 3 2 6 5 6 5 0 9-7 9-16Z"
+                      stroke="currentColor" stroke-width="1.8" fill="rgba(255,140,0,.15)"/>
+              </svg>
+            </div>
+            <h3>Seasonality first</h3>
+            <p>Menus that move with the tides and fields. If it’s not at its peak, it’s not on our plate.</p>
+          </div>
+          <div class="sa-card">
+            <div class="sa-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+                <path d="M12 3s2 3-1 6-3 5-3 7a6 6 0 0 0 12 0c0-4-5-6-5-10 0-1.3-1.5-2.3-3-3Z"
+                      stroke="currentColor" stroke-width="1.8" fill="rgba(255,140,0,.15)"/>
+              </svg>
+            </div>
+            <h3>Cooked by flame</h3>
+            <p>Char, smoke, and caramelization—the hearth is our compass for flavor.</p>
+          </div>
+          <div class="sa-card">
+            <div class="sa-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+                <path d="M3 14c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2"
+                      stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>Coastal roots</h3>
+            <p>Sea-kissed produce and day-boat seafood star across our menu.</p>
+          </div>
+          <div class="sa-card">
+            <div class="sa-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+                <path d="M12.1 19.3 5.5 13A4.2 4.2 0 1 1 12 7.7 4.2 4.2 0 1 1 18.5 13l-6.4 6.3Z"
+                      stroke="currentColor" stroke-width="1.8" fill="rgba(255,140,0,.15)"/>
+              </svg>
+            </div>
+            <h3>Hospitality always</h3>
+            <p>Warm service, zero pretense. Come as you are; leave like family.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chef -->
+  <section class="sa-section">
+    <div class="container sa-chef">
+      <div class="photo" data-reveal>
+        <img src="images/chef img.jpg" alt="Chef plating a wood‑fired dish at Salted Amber">
+        <span class="badge">Chef de Cuisine</span>
+      </div>
+      <div class="sa-panel" data-reveal>
+        <h2 class="sa-title">Meet the chef</h2>
+        <p class="intro">Chef Leo Park leads the hearth with a light touch and a love for the shoreline. His cooking celebrates contrast—citrus and smoke, crunch and cream, flame and freshness.</p>
+        <p class="sa-quote">“Great cooking is honest. If you source with care and season with intention, the fire does the rest.”</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section class="sa-section">
+    <div class="container">
+      <h2 class="sa-title" data-reveal>Meet the team</h2>
+      <p class="intro" data-reveal>The people behind the plates and the hospitality.</p>
+      <div class="sa-team" style="margin-top:1rem">
+        <article class="sa-member" data-reveal>
+          <div class="head">
+            <img src="images/chef img.jpg" alt="Sous Chef preparing herbs">
+          </div>
+          <div class="body">
+            <h3 class="name">Leo Park</h3>
+            <div class="role">Sous Chef</div>
+            <p>Ferments, pickles, and that perfect char.</p>
+          </div>
+        </article>
+        <article class="sa-member" data-reveal>
+          <div class="head">
+            <img src="images/team person 1.jpg" alt="General Manager welcoming guests">
+          </div>
+          <div class="body">
+            <h3 class="name">Evan Brooks</h3>
+            <div class="role">General Manager</div>
+            <p>Neighborhood vibes, smooth service, and good tunes.</p>
+          </div>
+        </article>
+        <article class="sa-member" data-reveal>
+          <div class="head">
+            <img src="images/team person 3.webp" alt="Lead Bartender crafting a cocktail">
+          </div>
+          <div class="body">
+            <h3 class="name">Nina Duarte</h3>
+            <div class="role">Lead Bartender</div>
+            <p>Smoke-kissed cocktails and citrus-forward classics.</p>
+          </div>
+        </article>
+        <article class="sa-member" data-reveal>
+          <div class="head">
+            <img src="images/team person2.jpg" alt="Pastry Chef glazing a dessert">
+          </div>
+          <div class="body">
+            <h3 class="name">Maya Chen</h3>
+            <div class="role">Pastry Chef</div>
+            <p>Smoked honey, charred citrus, and silky custards.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Signature Dishes -->
+  <section class="sa-section">
+    <div class="container">
+      <h2 class="sa-title" data-reveal>Signature dishes</h2>
+      <p class="intro" data-reveal>Our menu shifts with the season—these guest favorites tend to stick around.</p>
+      <div class="sa-grid sa-dishes" style="margin-top:1rem">
+        <div class="dish" data-reveal>
+          <img src="images/4 img featured dishes.jpg" alt="Citrus-cured amberjack with charred oranges">
+          <div><h4>Citrus‑cured Amberjack <span class="tag">Fan favorite</span></h4><p>Charred oranges, fennel pollen, cold‑pressed olive oil.</p></div>
+        </div>
+        <div class="dish" data-reveal>
+          <img src="images/3 img featured dishes.jpg" alt="Hearth-baked sourdough with smoked butter">
+          <div><h4>Hearth Sourdough</h4><p>Wild starter, blistered crust, smoked sea‑salt butter.</p></div>
+        </div>
+        <div class="dish" data-reveal>
+          <img src="images/gallery 1 img.jpg" alt="Wood-fired carrots with tahini and dukkah">
+          <div><h4>Ember Carrots</h4><p>Tahini, dukkah, preserved lemon, garden herbs.</p></div>
+        </div>
+        <div class="dish" data-reveal>
+          <img src="images/gallery 3rd img.jpg" alt="Grilled prawns brushed with chili oil and herbs">
+          <div><h4>Charred Day‑Boat Prawns</h4><p>Garlic‑chili oil, lemon ash, warm herb drizzle.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="sa-section">
+    <div class="container">
+      <h2 class="sa-title" data-reveal>Inside Salted Amber</h2>
+      <p class="intro" data-reveal>A peek at the space, the fire, and the plates.</p>
+      <div class="sa-gallery" style="margin-top:1rem">
+        <figure class="g span-2" data-reveal><img src="images/inside 1.jpg" alt="Dining room with warm light and wood accents"></figure>
+        <figure class="g span-1" data-reveal><img src="images/inside 2.webp" alt="Wood-fired hearth with glowing embers"></figure>
+        <figure class="g span-1" data-reveal><img src="images/inside 3.jpg" alt="Fresh oysters on ice with lemon"></figure>
+        <figure class="g span-1" data-reveal><img src="images/inside 4.webp" alt="Seasonal greens and herbs"></figure>
+        <figure class="g span-1" data-reveal><img src="images/inside imgg.jpg" alt="Cocktail with citrus peel"></figure>
+        <figure class="g span-2" data-reveal><img src="images/inide 5.jpg" alt="Plates being finished on the pass"></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Timeline / Milestones -->
+  <section class="sa-section">
+    <div class="container sa-panel">
+      <h2 class="sa-title" data-reveal>Milestones</h2>
+      <div class="sa-timeline">
+        <div class="sa-time" data-reveal><div class="year">2018</div><p>Opened our doors; first service sold out with a line around the block.</p></div>
+        <div class="sa-time" data-reveal><div class="year">2020</div><p>Expanded the hearth, added a seasonal patio, and launched our oyster program.</p></div>
+        <div class="sa-time" data-reveal><div class="year">2022</div><p>Introduced a zero‑waste prep station and partnered with local composters.</p></div>
+        <div class="sa-time" data-reveal><div class="year">2024</div><p>Named a neighborhood favorite—thanks to you.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Press / Testimonials -->
+  <section class="sa-section">
+    <div class="container sa-press">
+      <div class="sa-quote-card" data-reveal><blockquote>“Salted Amber captures the coastline on a plate—smoke, citrus, and soul.”</blockquote><div class="from">City Weekly</div></div>
+      <div class="sa-quote-card" data-reveal><blockquote>“The hearth is the heartbeat. Every dish feels kissed by flame—memorable and bright.”</blockquote><div class="from">Food & Fire Magazine</div></div>
+      <div class="sa-quote-card" data-reveal><blockquote>“Warm service, impeccable sourcing, and the best sourdough in town.”</blockquote><div class="from">Local Table</div></div>
+    </div>
+  </section>
+
+  <!-- Location & Hours -->
+  <section class="sa-section" id="location">
+    <div class="container sa-loc">
+      <div class="sa-panel" data-reveal>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:.8rem; flex-wrap:wrap">
+          <div>
+            <h2 class="sa-title">Find us</h2>
+            <p class="muted">123 Harbor Lane, Seaside City, ST 00000</p>
+          </div>
+          <span class="sa-status" id="sa-open-status" aria-live="polite">Checking hours…</span>
+        </div>
+
+        <div style="display:flex; gap:.6rem; flex-wrap:wrap; margin:.8rem 0 0">
+          <a class="sa-btn primary" href="#reserve">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 7h16M4 12h12M4 17h10" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            Book a table
+          </a>
+          <a class="sa-btn ghost" target="_blank" rel="noopener" href="https://maps.google.com/?q=Salted%20Amber%20123%20Harbor%20Lane">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 21s7-7.2 7-12a7 7 0 1 0-14 0c0 4.8 7 12 7 12Z" stroke="var(--sa-orange)" stroke-width="1.6"/>
+              <circle cx="12" cy="9" r="2" fill="var(--sa-orange)"/>
+            </svg>
+            Get directions
+          </a>
+          <a class="sa-btn ghost" href="tel:+10000000000">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M22 16.9v2a2 2 0 0 1-2.2 2 19 19 0 0 1-8.3-3.2 18.6 18.6 0 0 1-5.7-5.7A19 19 0 0 1 2.6 3.7 2 2 0 0 1 4.6 2h2a2 2 0 0 1 2 1.7c.1.8.3 1.5.6 2.2a2 2 0 0 1-.45 2.1L8 8a16 16 0 0 0 8 8l.9-.7a2 2 0 0 1 2.1-.45c.7.3 1.5.5 2.2.6A2 2 0 0 1 22 16.9Z"
+                    stroke="var(--sa-orange)" stroke-width="1.6"/>
+            </svg>
+            Call us
+          </a>
+        </div>
+
+        <h3 style="margin:1.2rem 0 .4rem; font-size:1.1rem">Hours</h3>
+        <ul class="sa-hours-list" id="sa-hours-list">
+          <li data-day="1"><span class="day">Monday</span><span class="time">5 pm – 10 pm</span></li>
+          <li data-day="2"><span class="day">Tuesday</span><span class="time">5 pm – 10 pm</span></li>
+          <li data-day="3"><span class="day">Wednesday</span><span class="time">5 pm – 10 pm</span></li>
+          <li data-day="4"><span class="day">Thursday</span><span class="time">5 pm – 11 pm</span></li>
+          <li data-day="5"><span class="day">Friday</span><span class="time">5 pm – 11 pm</span></li>
+          <li data-day="6"><span class="day">Saturday</span><span class="time">4 pm – 11 pm</span></li>
+          <li data-day="0"><span class="day">Sunday</span><span class="time">4 pm – 9 pm</span></li>
+        </ul>
+        <p class="muted" style="margin:.6rem 0 0">Kitchen closes 30 minutes before listed time.</p>
+      </div>
+
+      <div class="sa-map sa-panel" data-reveal aria-label="Map">
+        <iframe
+          loading="lazy"
+          allowfullscreen
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=Salted%20Amber%20123%20Harbor%20Lane&output=embed">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- Soft CTA (still body, not a footer) -->
+  <section class="sa-section">
+    <div class="container sa-panel" data-reveal>
+      <div style="display:flex; gap:1rem; flex-wrap:wrap; align-items:center; justify-content:space-between">
+        <div>
+          <h2 class="sa-title">Come by tonight</h2>
+          <p class="muted">Walk‑ins welcome. Reservations recommended on weekends.</p>
+        </div>
+        <div style="display:flex; gap:.6rem; flex-wrap:wrap">
+          <a class="sa-btn primary" href="#reserve">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 7h16M4 12h12M4 17h10" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            Book a table
+          </a>
+          <a class="sa-btn ghost" href="#directions">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 21s7-7.2 7-12a7 7 0 1 0-14 0c0 4.8 7 12 7 12Z" stroke="var(--sa-orange)" stroke-width="1.6"/>
+              <circle cx="12" cy="9" r="2" fill="var(--sa-orange)"/>
+            </svg>
+            Get directions
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<!-- footer html  -->
+ <!-- Font Awesome CDN -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-Q5zq3drh3d3O9u3vFZj1K5R1Zp3b1IFC3hUShQF7Bw6bUODh91RF/4kxqsuXhG8Jr0QwKbnru6++W8DQ/H+P0g==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+ <!-- Footer -->
+<footer class="footer-section py-5">
+  <div class="container">
+    <div class="row gy-4">
+
+      <!-- About / Logo -->
+      <div class="col-lg-4 col-md-6 text-center text-md-start">
+        <h3 class="footer-logo">Salted Amber</h3>
+        <p>Where taste meets elegance. Delight in gourmet dishes crafted with passion and the finest ingredients.</p>
+        <div class="contact-info mt-3">
+          <p>📍 123 Gourmet Street, Paris, France</p>
+          <p>📞 +33 1 23 45 67 89</p>
+          <p>✉️ contact@saltedamber.com</p>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="col-lg-2 col-md-6 text-center text-md-start">
+        <h5 class="footer-title">Quick Links</h5>
+        <ul class="list-unstyled quick-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="menu.html">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Social Media -->
+      <div class="col-lg-2 col-md-6 text-center text-md-start">
+        <h5 class="footer-title">Follow Us</h5>
+        <div class="social-links-vertical d-flex flex-column gap-3">
+          <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-whatsapp"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+
+      <!-- Newsletter -->
+      <div class="col-lg-4 col-md-6 text-center text-md-start">
+        <h5 class="footer-title">Newsletter</h5>
+        <p>Sign up for updates & exclusive offers!</p>
+        <form class="d-flex flex-column flex-sm-row gap-2" onsubmit="event.preventDefault()">
+          <input type="email" class="form-control" placeholder="Your Email">
+          <button class="btn btn-footer" type="submit">Subscribe</button>
+        </form>
+      </div>
+
+    </div>
+
+    <hr class="my-4">
+
+    <div class="text-center small">
+      &copy; 2025 Salted Amber. All rights reserved.
+    </div>
+  </div>
+</footer>
+<!-- Order Modal (Menu -> Payment -> Delivery -> Review) -->
+<div class="modal fade" id="orderModal" tabindex="-1" aria-labelledby="orderModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="orderModalLabel">Order now</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Step indicator -->
+        <div class="order-steps">
+          <div class="step active" data-step="1"><span class="circle">1</span> Menu</div>
+          <div class="line"></div>
+          <div class="step" data-step="2"><span class="circle">2</span> Payment</div>
+          <div class="line"></div>
+          <div class="step" data-step="3"><span class="circle">3</span> Delivery</div>
+          <div class="line"></div>
+          <div class="step" data-step="4"><span class="circle">4</span> Review</div>
+        </div>
+
+        <!-- Step 1: Menu -->
+        <section id="step-menu" class="step-pane">
+          <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+            <div class="order-search flex-grow-1" style="max-width: 420px;">
+              <i class="fa-solid fa-magnifying-glass" style="color:#ff8c00"></i>
+              <input id="orderSearchInput" type="search" placeholder="Search dishes...">
+            </div>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-lg-8">
+              <div id="orderMenuList" class="order-menu-grid"></div>
+            </div>
+            <div class="col-lg-4">
+              <aside class="order-cart">
+                <h5>Your cart</h5>
+                <div id="orderCartEmpty" class="order-cart-empty">No items yet.</div>
+                <ul id="orderCartItems" class="order-cart-list"></ul>
+                <div class="order-total">
+                  <span>Total</span>
+                  <span id="orderCartTotal">$0.00</span>
+                </div>
+                <div class="d-flex gap-2">
+                  <button class="btn btn-outline-secondary" id="orderCartClear" disabled>Clear</button>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </section>
+
+        <!-- Step 2: Payment -->
+        <section id="step-payment" class="step-pane d-none">
+          <h5 class="mb-3">Choose payment method</h5>
+          <div class="list-group">
+            <label class="list-group-item d-flex align-items-center gap-2">
+              <input class="form-check-input" type="radio" name="payMethod" value="online">
+              <span>Online (UPI / Card)</span>
+            </label>
+            <label class="list-group-item d-flex align-items-center gap-2">
+              <input class="form-check-input" type="radio" name="payMethod" value="bank">
+              <span>Bank transfer</span>
+            </label>
+          </div>
+        </section>
+
+        <!-- Step 3: Delivery -->
+        <section id="step-delivery" class="step-pane d-none">
+          <h5 class="mb-3">Choose delivery option</h5>
+          <div class="list-group">
+            <label class="list-group-item d-flex align-items-center gap-2">
+              <input class="form-check-input" type="radio" name="deliveryMethod" value="hand">
+              <span>Hand-to-hand (Pickup at counter)</span>
+            </label>
+            <label class="list-group-item d-flex align-items-center gap-2">
+              <input class="form-check-input" type="radio" name="deliveryMethod" value="ride">
+              <span>Ride delivery (to your address)</span>
+            </label>
+          </div>
+        </section>
+
+        <!-- Step 4: Review -->
+        <section id="step-review" class="step-pane d-none">
+          <h5 class="mb-2">Review your order</h5>
+          <div id="orderReviewList" class="mb-2"></div>
+          <div class="d-flex align-items-center justify-content-between">
+            <strong>Total</strong>
+            <strong id="orderReviewTotal">$0.00</strong>
+          </div>
+          <hr>
+          <div><strong>Payment:</strong> <span id="orderReviewPay">—</span></div>
+          <div><strong>Delivery:</strong> <span id="orderReviewDelivery">—</span></div>
+        </section>
+      </div>
+
+      <div class="modal-footer d-flex justify-content-between">
+        <button class="btn btn-outline-secondary" id="orderPrev" disabled>Back</button>
+        <div class="d-flex gap-2">
+          <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button class="btn btn-order" id="orderNext" disabled>OK & Continue</button>
+          <button class="btn btn-order d-none" id="orderPlace">Place order</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  // Reveal on scroll
+  (function () {
+    const els = document.querySelectorAll('.sa-about [data-reveal]');
+    if (!('IntersectionObserver' in window)) {
+      els.forEach(el => el.classList.add('is-visible'));
+      return;
+    }
+    const io = new IntersectionObserver((entries, obs) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('is-visible');
+          obs.unobserve(e.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.15 });
+    els.forEach(el => io.observe(el));
+  })();
+
+  // Hours: highlight today + "Open now/Closed" status
+  (function() {
+    const statusEl = document.getElementById('sa-open-status');
+    const list = document.getElementById('sa-hours-list');
+    if (!statusEl || !list) return;
+
+    // 0 Sun, 1 Mon, ... 6 Sat
+    const schedule = {
+      0: { open: 16, close: 21 }, // Sun 4–9
+      1: { open: 17, close: 22 }, // Mon 5–10
+      2: { open: 17, close: 22 }, // Tue 5–10
+      3: { open: 17, close: 22 }, // Wed 5–10
+      4: { open: 17, close: 23 }, // Thu 5–11
+      5: { open: 17, close: 23 }, // Fri 5–11
+      6: { open: 16, close: 23 }, // Sat 4–11
+    };
+
+    const now = new Date();
+    const todayIdx = now.getDay();
+    const time = now.getHours() + now.getMinutes()/60;
+
+    // Highlight today's row
+    const todayRow = list.querySelector(`li[data-day="${todayIdx}"]`);
+    if (todayRow) todayRow.classList.add('today');
+
+    function fmt(h) {
+      const hh = Math.floor(h);
+      const mm = Math.round((h - hh) * 60);
+      const suffix = hh >= 12 ? 'pm' : 'am';
+      const h12 = ((hh + 11) % 12) + 1;
+      return `${h12}${mm ? ':'+String(mm).padStart(2,'0') : ''} ${suffix}`;
+    }
+
+    const today = schedule[todayIdx];
+    if (!today) { statusEl.textContent = 'Closed today'; return; }
+
+    if (time >= today.open && time < today.close) {
+      statusEl.textContent = `Open now • until ${fmt(today.close)}`;
+    } else if (time < today.open) {
+      statusEl.textContent = `Closed • opens at ${fmt(today.open)}`;
+    } else {
+      const tomorrowIdx = (todayIdx + 1) % 7;
+      const tomorrow = schedule[tomorrowIdx];
+      statusEl.textContent = tomorrow ? `Closed • opens ${fmt(tomorrow.open)} tomorrow` : 'Closed';
+    }
+  })();
+</script> 
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  // Dummy submission: prevent real submit, show alert, then close modal
+  document.getElementById('loginForm')?.addEventListener('submit', function(e){
+    e.preventDefault();
+    alert('Signed in (demo)');
+    const modalEl = document.getElementById('loginModal');
+    const modal = bootstrap.Modal.getInstance(modalEl) || new bootstrap.Modal(modalEl);
+    modal.hide();
+  });
+</script>
+<script>
+  // Dummy submission: prevent real submit, show alert, then close modal
+  document.getElementById('signupForm')?.addEventListener('submit', function(e){
+    e.preventDefault();
+    alert('Account created (demo)');
+    const modalEl = document.getElementById('signupModal');
+    const modal = bootstrap.Modal.getInstance(modalEl) || new bootstrap.Modal(modalEl);
+    modal.hide();
+  });
+</script>
+<script>
+  // 16 dishes (first 4 reuse your signature dish images)
+  const MENU_ITEMS = [
+    { id:'amberjack', name:'Citrus‑cured Amberjack', price:16, img:'images/1 img featured dishes.jpg', desc:'Charred oranges, fennel pollen, cold‑pressed olive oil.' },
+    { id:'sourdough', name:'Hearth Sourdough', price:8, img:'images/2 img featured dishes.jpg', desc:'Wild starter, blistered crust, smoked sea‑salt butter.' },
+    { id:'carrots', name:'Ember Carrots', price:12, img:'images/3 img featured dishes.jpg', desc:'Tahini, dukkah, preserved lemon, garden herbs.' },
+    { id:'prawns', name:'Charred Day‑Boat Prawns', price:18, img:'images/4 img featured dishes.jpg', desc:'Garlic‑chili oil, lemon ash, warm herb drizzle.' },
+
+    { id:'oysters', name:'Shucked Oysters (½ doz)', price:19, img:'images/desert 1 img.avif', desc:'Mignonette, citrus.' },
+    { id:'octopus', name:'Grilled Octopus', price:21, img:'images/desert 2 img.jpg', desc:'Smoked paprika, lemon.' },
+    { id:'branzino', name:'Wood‑fired Branzino', price:24, img:'images/drink img 2.jpg', desc:'Herbs, charred lemon.' },
+    { id:'skewers', name:'Hearth Veg Skewers', price:11, img:'images/desert 4 img.jpg', desc:'Seasonal vegetables.' },
+    { id:'greens', name:'Market Greens', price:10, img:'images/drink 8 img.jpg', desc:'Herbs, vinaigrette.' },
+    { id:'steak', name:'Charred Flat Iron', price:25, img:'images/galery 9 img.jpg', desc:'Brown butter jus.' },
+    { id:'pizza', name:'Hearth Margherita', price:14, img:'images/gallery 1 img.jpg', desc:'Tomato, basil.' },
+    { id:'pasta', name:'Smoked Tomato Pasta', price:13, img:'images/gallery 10 img.jpg', desc:'Basil, parmesan.' },
+    { id:'burger', name:'Hearth Burger', price:15, img:'images/gallery 11 img.jpg', desc:'Smoked cheddar.' },
+    { id:'cheesecake', name:'Baked Cheesecake', price:8, img:'images/gallery 3rd img.jpg', desc:'Citrus compote.' },
+    { id:'dessert', name:'Smoked Honey Panna Cotta', price:9, img:'images/gallery 5 img.jpg', desc:'Charred citrus.' },
+    { id:'spritz', name:'Smoked Citrus Spritz', price:11, img:'images/gallery 5 img.jpg', desc:'Citrus, bubbles, smoke.' }
+  ];
+
+  const cart = {}; // { id: qty }
+  let menuRendered = false;
+  let step = 1;
+
+  const $ = sel => document.querySelector(sel);
+  const $$ = sel => [...document.querySelectorAll(sel)];
+  const fmt = n => '$' + n.toFixed(2);
+
+  function renderMenu() {
+    if (menuRendered) return;
+    const list = $('#orderMenuList');
+    list.innerHTML = MENU_ITEMS.map(item => `
+      <article class="order-card" data-id="${item.id}">
+        <div class="img"><img src="${item.img}" alt="${item.name}"></div>
+        <div class="info">
+          <h5>${item.name} <span class="order-price">${fmt(item.price)}</span></h5>
+          <p>${item.desc}</p>
+          <div class="order-actions">
+            <button class="btn btn-sm btn-login order-add" data-action="add">Add</button>
+            <div class="qty-control" data-qty hidden>
+              <button class="order-dec" data-action="dec" aria-label="Decrease">−</button>
+              <span class="q" aria-live="polite">0</span>
+              <button class="order-inc" data-action="inc" aria-label="Increase">+</button>
+            </div>
+          </div>
+        </div>
+      </article>
+    `).join('');
+    MENU_ITEMS.forEach(i => updateCard(i.id));
+    menuRendered = true;
+  }
+
+  function updateCard(id) {
+    const card = document.querySelector(`.order-card[data-id="${id}"]`);
+    if (!card) return;
+    const qtyWrap = card.querySelector('[data-qty]');
+    const addBtn = card.querySelector('.order-add');
+    const qEl = card.querySelector('.q');
+    const q = cart[id] || 0;
+    if (q > 0) {
+      addBtn.hidden = true;
+      qtyWrap.hidden = false;
+      qEl.textContent = q;
+      card.style.borderColor = '#ff8c00';
+      card.style.boxShadow = '0 0 0 3px rgba(255,140,0,.12)';
+    } else {
+      addBtn.hidden = false;
+      qtyWrap.hidden = true;
+      qEl.textContent = 0;
+      card.style.borderColor = '#eee';
+      card.style.boxShadow = 'none';
+    }
+  }
+
+  function updateCartUI() {
+    const list = $('#orderCartItems');
+    const empty = $('#orderCartEmpty');
+    const totalEl = $('#orderCartTotal');
+
+    const entries = Object.entries(cart);
+    const hasItems = entries.length > 0;
+
+    if (!hasItems) {
+      list.innerHTML = '';
+      empty.style.display = '';
+      totalEl.textContent = '$0.00';
+      $('#orderCartClear').disabled = true;
+    } else {
+      empty.style.display = 'none';
+      let total = 0;
+      list.innerHTML = entries.map(([id, qty]) => {
+        const item = MENU_ITEMS.find(i => i.id === id);
+        const line = item.price * qty; total += line;
+        return `
+          <li class="order-cart-item" data-id="${id}">
+            <div>
+              <div class="name">${item.name}</div>
+              <div class="line">${qty} × ${fmt(item.price)}</div>
+            </div>
+            <div><strong>${fmt(line)}</strong></div>
+            <button class="order-remove" data-remove="${id}" aria-label="Remove ${item.name}">Remove</button>
+          </li>
+        `;
+      }).join('');
+      totalEl.textContent = fmt(total);
+      $('#orderCartClear').disabled = false;
+    }
+    updateNav(); // enable/disable Next based on cart
+  }
+
+  function showStep(n) {
+    step = n;
+    // panes
+    ['menu','payment','delivery','review'].forEach((k, i) => {
+      const pane = document.getElementById(`step-${k}`);
+      if (!pane) return;
+      pane.classList.toggle('d-none', (i+1) !== step);
+    });
+    // header steps
+    $$('.order-steps .step').forEach((el, i) => {
+      el.classList.toggle('active', (i+1) === step);
+      el.classList.toggle('done', (i+1) < step);
+    });
+    // footer buttons
+    updateNav();
+    if (step === 4) renderReview();
+  }
+
+  function updateNav() {
+    const prevBtn = $('#orderPrev');
+    const nextBtn = $('#orderNext');
+    const placeBtn = $('#orderPlace');
+    prevBtn.disabled = (step === 1);
+
+    // Default: show Next, hide Place
+    nextBtn.classList.remove('d-none');
+    placeBtn.classList.add('d-none');
+
+    if (step === 1) {
+      nextBtn.textContent = 'OK & Continue';
+      nextBtn.disabled = Object.keys(cart).length === 0;
+    } else if (step === 2) {
+      nextBtn.textContent = 'Continue';
+      const pay = document.querySelector('input[name="payMethod"]:checked');
+      nextBtn.disabled = !pay;
+    } else if (step === 3) {
+      nextBtn.textContent = 'Review';
+      const del = document.querySelector('input[name="deliveryMethod"]:checked');
+      nextBtn.disabled = !del;
+    } else if (step === 4) {
+      nextBtn.classList.add('d-none');
+      placeBtn.classList.remove('d-none');
+    }
+  }
+
+  function renderReview() {
+    const entries = Object.entries(cart);
+    const list = $('#orderReviewList');
+    const total = entries.reduce((s, [id, qty]) => {
+      const item = MENU_ITEMS.find(i => i.id === id);
+      return s + item.price * qty;
+    }, 0);
+    list.innerHTML = entries.map(([id, qty]) => {
+      const item = MENU_ITEMS.find(i => i.id === id);
+      return `<div class="d-flex align-items-center justify-content-between"><span>${item.name} × ${qty}</span><strong>${fmt(item.price * qty)}</strong></div>`;
+    }).join('') || '<div class="text-muted">No items.</div>';
+    $('#orderReviewTotal').textContent = fmt(total);
+
+    const pay = document.querySelector('input[name="payMethod"]:checked')?.value;
+    const del = document.querySelector('input[name="deliveryMethod"]:checked')?.value;
+    $('#orderReviewPay').textContent = pay === 'online' ? 'Online (UPI/Card)' : (pay === 'bank' ? 'Bank transfer' : '—');
+    $('#orderReviewDelivery').textContent = del === 'hand' ? 'Hand-to-hand (Pickup)' : (del === 'ride' ? 'Ride delivery' : '—');
+  }
+
+  // Bootstrap modal events
+  const orderModalEl = document.getElementById('orderModal');
+  orderModalEl.addEventListener('shown.bs.modal', () => {
+    renderMenu();
+    showStep(1);
+    updateCartUI();
+  });
+
+  // Menu interactions: Add/Inc/Dec
+  orderModalEl.addEventListener('click', (e) => {
+    const card = e.target.closest('.order-card');
+    const rm = e.target.closest('[data-remove]');
+    if (rm) {
+      const id = rm.getAttribute('data-remove');
+      delete cart[id];
+      updateCard(id); updateCartUI();
+      return;
+    }
+    if (!card) return;
+    const id = card.getAttribute('data-id');
+    const act = e.target.getAttribute('data-action');
+    if (!act) return;
+
+    if (act === 'add' || act === 'inc') {
+      cart[id] = (cart[id] || 0) + 1;
+      updateCard(id); updateCartUI();
+    } else if (act === 'dec') {
+      if (cart[id]) cart[id] = Math.max(0, cart[id] - 1);
+      if (cart[id] === 0) delete cart[id];
+      updateCard(id); updateCartUI();
+    }
+  });
+
+  // Search filter
+  $('#orderSearchInput')?.addEventListener('input', (e) => {
+    const term = e.target.value.trim().toLowerCase();
+    document.querySelectorAll('#orderMenuList .order-card').forEach(card => {
+      const name = card.querySelector('h5').textContent.toLowerCase();
+      const desc = card.querySelector('p').textContent.toLowerCase();
+      card.style.display = (name.includes(term) || desc.includes(term)) ? '' : 'none';
+    });
+  });
+
+  // Clear cart
+  $('#orderCartClear')?.addEventListener('click', () => {
+    Object.keys(cart).forEach(k => delete cart[k]);
+    document.querySelectorAll('.order-card[data-id]').forEach(c => updateCard(c.getAttribute('data-id')));
+    updateCartUI();
+  });
+
+  // Step nav
+  $('#orderPrev')?.addEventListener('click', () => {
+    if (step > 1) showStep(step - 1);
+  });
+  $('#orderNext')?.addEventListener('click', () => {
+    if (step === 1 && Object.keys(cart).length === 0) return;
+    if (step === 2 && !document.querySelector('input[name="payMethod"]:checked')) return;
+    if (step === 3 && !document.querySelector('input[name="deliveryMethod"]:checked')) return;
+    showStep(step + 1);
+  });
+
+  // Enable Next when selecting radios
+  document.addEventListener('change', (e) => {
+    if (e.target.name === 'payMethod' || e.target.name === 'deliveryMethod') updateNav();
+  });
+
+  // Place order (demo)
+  $('#orderPlace')?.addEventListener('click', () => {
+    const total = $('#orderReviewTotal').textContent;
+    const pay = $('#orderReviewPay').textContent;
+    const del = $('#orderReviewDelivery').textContent;
+    alert(`Demo order placed!\nTotal: ${total}\nPayment: ${pay}\nDelivery: ${del}`);
+    // Reset for demo
+    Object.keys(cart).forEach(k => delete cart[k]);
+    const modal = bootstrap.Modal.getInstance(orderModalEl);
+    modal?.hide();
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,1341 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | Salted Amber Restaurant</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* css for nav bar  */
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .navbar{
+      opacity: 0.8;
+    }
+    /* Navbar styling */
+    .navbar-nav .nav-link {
+      font-size: 1.1rem;
+      padding: 0.5rem 1rem;
+      transition: color 0.2s;
+    }
+    .navbar-nav .nav-link:hover {
+      color: #ff8c00 ; /* Bootstrap primary color */
+    }
+    .navbar-brand {
+      font-weight: 700;
+      font-style: italic;
+      font-size: 1.6rem;
+      color: #d2691e;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+      letter-spacing: 1px;
+    }
+    .navbar-brand:hover {
+      color: #b55c16;
+      text-decoration: none;
+    }
+    /* Buttons */
+    .btn-custom {
+      font-size: 1rem;
+      padding: 0.4rem 0.9rem;
+      transition: opacity 0.2s;
+    }
+    .btn-custom:hover {
+      opacity: 0.85;
+    }
+    /* Login */
+    .btn-login {
+      background-color: #ff8c00;
+      color: #fff;
+      border: none;
+      transition: all 0.3s;
+    }
+    .btn-login:hover {
+      background-color: #ff6347;
+      transform: scale(1.05);
+    }
+    /* Sign Up */
+    .btn-signup {
+      background: linear-gradient(45deg, #ff6347, #ff8c00);
+      color: #fff;
+      border: none;
+      transition: all 0.3s;
+    }
+    .btn-signup:hover {
+      background:linear-gradient(45deg, #ff8c00, #ff6347);
+      box-shadow: 0 0 12px rgba(255,99,71,0.6);
+      transform: translateY(-2px);
+    }
+
+    /* Order Now */
+    .btn-order {
+      background-color: #28a745;
+      color: #fff;
+      border: none;
+      transition: all 0.3s;
+    }
+    .btn-order:hover {
+      background-color:#218838;
+      transform: scale(1.1);
+    }
+    /* Navbar spacing on large screens */
+    @media (min-width: 992px) {
+      .navbar-nav {
+        gap: 1.5rem; /* This creates space between menu items */
+      }
+      .d-flex.align-items-center {
+        gap: 1rem; /* This creates space between the buttons */
+      }
+    }
+    /* end of navbar css  */
+
+    /* Footer CSS */
+    .footer-section {
+      background: linear-gradient(135deg, #fffaf0, #fef6ec);
+      color: #444;
+      border-top: 5px solid #ff8c00;
+      border-radius: 20px 20px 0 0;
+    }
+
+    /* Logo */
+    .footer-logo {
+      font-family: 'Georgia', serif;
+      font-weight: 900;
+      font-size: 2rem;
+      color: #d2691e;
+    }
+
+    /* Footer Titles */
+    .footer-title {
+      font-family: 'Georgia', serif;
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: #d2691e;
+      margin-bottom: 1rem;
+    }
+
+    /* Links */
+    .footer-section a {
+      color: #444;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+    .footer-section a:hover {
+      color: #ff6347;
+      transform: translateX(3px);
+    }
+
+    /* Quick Links List */
+    .quick-links li {
+      margin-bottom: 0.5rem;
+    }
+
+    /* Elegant Vertical Footer Icons */
+    .social-links-vertical a {
+      font-size: 1.8rem; /* decent size */
+      color: #d2691e; /* matches your logo color */
+      margin-bottom: 10px; /* vertical spacing */
+      position: relative;
+      transition: all 0.3s ease;
+    }
+
+    /* Subtle underline glow on hover */
+    .social-links-vertical a::after {
+      content: '';
+      position: absolute;
+      width: 0%;
+      height: 2px;
+      bottom: -5px;
+      left: 0;
+      background: linear-gradient(90deg, #ff8c00, #ff6347);
+      transition: width 0.3s ease;
+    }
+
+    .social-links-vertical a:hover::after {
+      width: 100%;
+    }
+
+    .social-links-vertical a:hover {
+      color: #ff6347; /* hover color change */
+      transform: translateX(5px);
+    }
+
+    /* Newsletter Input */
+    .footer-section input.form-control {
+      border-radius: 50px;
+      border: 1px solid #ff8c00;
+      padding: 10px 20px;
+      box-shadow: 0 4px 10px rgba(255,140,50,0.2);
+      transition: all 0.3s ease;
+    }
+    .footer-section input.form-control:focus {
+      outline: none;
+      border-color: #ff6347;
+      box-shadow: 0 6px 15px rgba(255,100,50,0.4);
+    }
+
+    /* Newsletter Button */
+    .btn-footer {
+      background: linear-gradient(45deg, #ff8c00, #ff6347);
+      color: #fff;
+      border-radius: 50px;
+      border: none;
+      font-weight: 700;
+      padding: 10px 28px;
+      box-shadow: 0 6px 20px rgba(255,140,50,0.5);
+      transition: all 0.3s ease;
+    }
+    .btn-footer:hover {
+      background: linear-gradient(45deg, #ff6347, #ff8c00);
+      transform: translateY(-2px) scale(1.05);
+      box-shadow: 0 10px 30px rgba(255,140,50,0.7);
+    }
+    /* Copyright Text */
+    .footer-section .text-center.small {
+      margin-top: 10px;  /* reduce space above */
+      margin-bottom: 0;  /* remove extra bottom space */
+    }
+    .footer-section {
+      position: relative; /* already present */
+      padding-bottom: 10px; /* reduce space at bottom */
+    }
+
+    .footer-section .text-center.small {
+      position: absolute;
+      bottom: 20px; /* adjust as needed */
+      left: 0;
+      width: 100%;
+      margin: 0;
+    }
+
+    /* Responsive */
+    @media(max-width: 768px) {
+      .footer-section .row > div {
+        text-align: center !important;
+      }
+      .social-links-vertical {
+        flex-direction: row !important;
+        justify-content: center;
+        gap: 15px;
+      }
+    }
+    /* Responsive */
+    @media(max-width: 768px) {
+      .footer-section .row > div {
+        text-align: center !important;
+      }
+      .social-links-vertical {
+        flex-direction: row !important;
+        justify-content: center;
+        gap: 15px;
+      }
+    }
+    /* Order Now modal (menu, steps, cart) */
+    #orderModal .modal-dialog { max-width: 1100px; }
+    #orderModal .modal-header {
+      background: linear-gradient(45deg, #ff8c00, #ff6347);
+      color: #fff;
+    }
+    .order-steps { display:flex; align-items:center; gap:.6rem; margin-bottom: .8rem; }
+    .order-steps .step { display:flex; align-items:center; gap:.5rem; color:#6b7280; font-weight:600; }
+    .order-steps .circle { width:28px; height:28px; border-radius:50%; display:grid; place-items:center; background:#eee; color:#555; font-weight:800; }
+    .order-steps .step.active .circle { background:#ff8c00; color:#fff; }
+    .order-steps .step.done .circle { background:#28a745; color:#fff; }
+    .order-steps .line { flex:1; height:2px; background:#eee; }
+
+    .order-search { background:#fff; border:1px solid #eee; border-radius:12px; padding:.5rem .7rem; display:flex; align-items:center; gap:.5rem; }
+    .order-search input { border:0; outline:0; width:100%; }
+
+    .order-menu-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.9rem; }
+    @media (max-width:700px){ .order-menu-grid { grid-template-columns:1fr; } }
+
+    .order-card { display:grid; grid-template-columns:110px 1fr; gap:.7rem; border:1px solid #eee; border-radius:14px; overflow:hidden; background:#fff; }
+    .order-card .img { min-height:90px; background:#f6f6f6; }
+    .order-card img { width:100%; height:100%; object-fit:cover; display:block; }
+    .order-card .info { padding:.7rem; display:grid; gap:.35rem; }
+    .order-card h5 { margin:0; display:flex; align-items:baseline; justify-content:space-between; gap:.5rem; }
+    .order-price { color:#d2691e; font-weight:700; }
+    .order-card p { margin:0; color:#6b7280; }
+    .order-actions { display:flex; align-items:center; gap:.5rem; }
+
+    .qty-control { display:inline-flex; align-items:center; gap:.5rem; border:1px solid #eee; border-radius:10px; padding:.25rem; background:#fff2e6; }
+    .qty-control button { width:28px; height:28px; border-radius:8px; border:1px solid #eee; background:#fff; cursor:pointer; color:#ff8c00; font-weight:800; line-height:1; }
+    .qty-control .q { min-width:1.25rem; text-align:center; font-weight:700; }
+
+    .order-cart { border:1px solid #eee; border-radius:14px; padding:.8rem; background:#fff; display:grid; gap:.6rem; align-content:start; }
+    .order-cart h5 { margin:0; }
+    .order-cart-empty { color:#6b7280; }
+    .order-cart-list { list-style:none; padding:0; margin:0; display:grid; gap:.5rem; }
+    .order-cart-item { display:grid; grid-template-columns:1fr auto auto; gap:.5rem; align-items:center; }
+    .order-cart-item .name { font-weight:600; }
+    .order-cart-item .line { color:#6b7280; font-size:.9rem; }
+    .order-remove { background:transparent; border:0; color:#ff8c00; cursor:pointer; font-weight:700; }
+    .order-total { display:flex; align-items:center; justify-content:space-between; font-weight:800; border-top:1px dashed #eee; padding-top:.6rem; }
+
+    .step-pane { margin-top:.6rem; }
+  </style>
+</head>
+<body>
+  <!-- start of nav  -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm sticky-top">
+    <div class="container-fluid">
+      <!-- Restaurant Name -->
+      <a class="navbar-brand" href="#">Salted Amber</a>
+      <!-- Toggler for mobile -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarContent">  
+        <!-- Left menu -->
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="menu.html">Menu</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">More</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="#">Gallery</a></li>
+              <li><a class="dropdown-item" href="#">Events</a></li>
+              <li><a class="dropdown-item" href="#">Reviews</a></li>
+            </ul>
+          </li>
+        </ul>
+        <!-- Right side buttons -->
+        <div class="d-flex align-items-center gap-2">
+          <a href="#" class="btn btn-login btn-custom" data-bs-toggle="modal" data-bs-target="#loginModal">
+            Login
+          </a>
+          <a href="#" class="btn btn-signup btn-custom" data-bs-toggle="modal" data-bs-target="#signupModal">
+            Sign Up
+          </a>
+          <a href="#" class="btn btn-order btn-custom" data-bs-toggle="modal" data-bs-target="#orderModal">
+            Order Now
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Login Modal (dummy) -->
+  <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header border-0" style="border-top: 4px solid var(--sa-orange, #ff8c00);">
+          <h5 class="modal-title" id="loginModalLabel">Login</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p class="text-muted mb-3">Demo only — form won't submit.</p>
+          <form id="loginForm">
+            <div class="mb-3">
+              <label class="form-label" for="loginEmail">Email</label>
+              <input class="form-control" type="email" id="loginEmail" placeholder="you@example.com" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="loginPass">Password</label>
+              <input class="form-control" type="password" id="loginPass" placeholder="••••••••" required>
+            </div>
+            <div class="d-flex justify-content-end gap-2">
+              <button type="button" class="btn btn-outside-secondary" data-bs-dismiss="modal">Cancel</button>
+              <!-- Uses your orange login style -->
+              <button type="submit" class="btn btn-login">Sign in</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Signup Modal (dummy) -->
+  <div class="modal fade" id="signupModal" tabindex="-1" aria-labelledby="signupModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header border-0" style="border-top: 4px solid var(--sa-tomato, #ff6347);">
+          <h5 class="modal-title" id="signupModalLabel">Create account</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p class="text-muted mb-3">Demo only — form won't submit.</p>
+          <form id="signupForm">
+            <div class="mb-3">
+              <label class="form-label" for="signupName">Full name</label>
+              <input class="form-control" type="text" id="signupName" placeholder="Your name" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="signupEmail">Email</label>
+              <input class="form-control" type="email" id="signupEmail" placeholder="you@example.com" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="signupPass">Password</label>
+              <input class="form-control" type="password" id="signupPass" placeholder="Create a password" required>
+            </div>
+            <div class="d-flex justify-content-end gap-2">
+              <button type="button" class="btn btn-outside-secondary" data-bs-dismiss="modal">Cancel</button>
+              <!-- Uses your gradient signup style -->
+              <button type="submit" class="btn btn-signup">Sign up</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main content area (empty) -->
+  <main>
+    <!-- Contact (Salted Amber themed, extended) -->
+    <section class="sa-section" id="contact">
+      <div class="container">
+        <div class="sa-panel sa-contact" aria-labelledby="contactTitle">
+          <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-2">
+            <div>
+              <h2 id="contactTitle" class="sa-title">Contact us</h2>
+              <p class="intro">We usually reply within a few hours. Fields marked with * are required.</p>
+            </div>
+          </div>
+
+          <form id="contactForm" class="sa-contact-form" method="POST"
+                action="/api/contact"
+                data-endpoint="https://httpbin.org/post"
+                novalidate>
+            <!-- Honeypot (anti‑spam) -->
+            <div class="honeypot" aria-hidden="true">
+              <label>Do not fill this field
+                <input type="text" name="website" tabindex="-1" autocomplete="off">
+              </label>
+            </div>
+
+            <!-- Hidden context -->
+            <input type="hidden" name="page_url" id="cf_page_url">
+            <input type="hidden" name="referrer" id="cf_referrer">
+
+            <div class="row g-3">
+              <div class="col-md-6 required">
+                <label class="form-label" for="name">Full name</label>
+                <input id="name" name="name" type="text" class="form-control"
+                       placeholder="Jane Doe" required minlength="2" maxlength="80" autocomplete="name">
+                <div class="invalid-feedback" id="err-name"></div>
+              </div>
+              <div class="col-md-6 required">
+                <label class="form-label" for="email">Email</label>
+                <input id="email" name="email" type="email" class="form-control"
+                       placeholder="jane@example.com" required autocomplete="email">
+                <div class="invalid-feedback" id="err-email"></div>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label" for="phone">Phone</label>
+                <input id="phone" name="phone" type="tel" class="form-control"
+                       placeholder="+1 555 123 4567"
+                       pattern="^[+()0-9\\s\\-]{7,20}$" autocomplete="tel">
+                <div class="form-text" id="phoneHelp">Optional. Digits, spaces, +, -, ().</div>
+                <div class="invalid-feedback" id="err-phone"></div>
+              </div>
+              <div class="col-md-6 required">
+                <label class="form-label" for="subject">Subject</label>
+                <input id="subject" name="subject" type="text" class="form-control"
+                       placeholder="How can we help?" required minlength="2" maxlength="120">
+                <div class="invalid-feedback" id="err-subject"></div>
+              </div>
+
+              <!-- Inquiry type + preferred contact -->
+              <div class="col-md-6 required">
+                <label class="form-label" for="reason">Reason for contact</label>
+                <select id="reason" name="reason" class="form-select" required>
+                  <option value="" selected disabled>Select a reason</option>
+                  <option value="reservation">Reservation</option>
+                  <option value="catering">Catering / Private Event</option>
+                  <option value="general">General question</option>
+                  <option value="feedback">Feedback</option>
+                  <option value="press">Press</option>
+                </select>
+                <div class="invalid-feedback" id="err-reason"></div>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label d-block">Preferred contact method</label>
+                <div class="sa-seg btn-group" role="group" aria-label="Preferred contact method">
+                  <input type="radio" class="btn-check" name="contactMethod" id="prefEmail" value="email" checked>
+                  <label class="btn btn-outline-brand" for="prefEmail">
+                    <i class="fa-solid fa-envelope"></i> Email
+                  </label>
+
+                  <input type="radio" class="btn-check" name="contactMethod" id="prefPhone" value="phone">
+                  <label class="btn btn-outline-brand" for="prefPhone">
+                    <i class="fa-solid fa-phone"></i> Phone
+                  </label>
+                </div>
+              </div>
+
+              <!-- Reservation details (conditional) -->
+              <div id="reservationFields" class="row g-3 d-none" aria-hidden="true">
+                <div class="col-md-4">
+                  <label class="form-label" for="partySize">Party size</label>
+                  <input id="partySize" name="partySize" type="number" class="form-control"
+                         min="1" max="20" placeholder="2">
+                  <div class="invalid-feedback" id="err-partySize"></div>
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label" for="resDate">Date</label>
+                  <input id="resDate" name="resDate" type="date" class="form-control">
+                  <div class="invalid-feedback" id="err-resDate"></div>
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label" for="resTime">Time</label>
+                  <input id="resTime" name="resTime" type="time" class="form-control">
+                  <div class="invalid-feedback" id="err-resTime"></div>
+                </div>
+              </div>
+
+              <!-- Context helpers -->
+              <div class="col-md-6">
+                <label class="form-label" for="bestTime">Best time to reach you</label>
+                <select id="bestTime" name="bestTime" class="form-select">
+                  <option value="any" selected>Anytime</option>
+                  <option value="morning">Morning (9–12)</option>
+                  <option value="afternoon">Afternoon (12–5)</option>
+                  <option value="evening">Evening (5–8)</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="hear">How did you hear about us?</label>
+                <select id="hear" name="hear" class="form-select">
+                  <option value="" selected>Choose one</option>
+                  <option value="google">Google</option>
+                  <option value="instagram">Instagram</option>
+                  <option value="friend">Friend / Family</option>
+                  <option value="walkby">Walk‑in / Neighborhood</option>
+                  <option value="press">Press / Blog</option>
+                </select>
+              </div>
+
+              <!-- Attachment (optional) -->
+              <div class="col-12">
+                <label class="form-label" for="attachment">Attachment (optional)</label>
+                <input id="attachment" name="attachment" type="file" class="form-control"
+                       accept=".pdf,.jpg,.jpeg,.png,.heic,.webp">
+                <div class="form-text">Max 5 MB. PDF or image files (menus, briefs, etc.).</div>
+                <div class="invalid-feedback" id="err-attachment"></div>
+              </div>
+
+              <!-- Message -->
+              <div class="col-12 required">
+                <label class="form-label" for="message">Message</label>
+                <textarea id="message" name="message" class="form-control"
+                          placeholder="Tell us a bit about your reservation, event, or question…"
+                          required minlength="10" maxlength="2000" rows="5"></textarea>
+                <div class="d-flex justify-content-between">
+                  <div class="invalid-feedback d-block" id="err-message"></div>
+                  <div class="char-count"><span id="msgCount">0</span>/2000</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-2">
+              <div class="form-check required">
+                <input id="consent" name="consent" type="checkbox" class="form-check-input" required>
+                <label for="consent" class="form-check-label">I agree to be contacted regarding my inquiry.</label>
+                <div class="invalid-feedback" id="err-consent"></div>
+              </div>
+            </div>
+
+            <div id="formAlert" class="alert d-none mt-3" role="status" aria-live="polite"></div>
+
+            <div class="d-flex align-items-center gap-2 mt-2">
+              <!-- Uses your gradient button style -->
+              <button id="submitBtn" type="submit" class="btn btn-signup" aria-busy="false">
+                <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+                Send message
+              </button>
+              <button type="reset" class="btn btn-outline-secondary">Reset</button>
+            </div>
+            <p class="text-muted small mt-2">We respect your privacy. Your information is used only to respond to your inquiry.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <style>
+      /* Scope all contact styles */
+      .sa-contact .required .form-label::after {
+        content: " *";
+        color: var(--sa-orange, #ff8c00);
+        font-weight: 700;
+      }
+      .sa-contact .form-control,
+      .sa-contact .form-select {
+        border-radius: 12px;
+        border-color: #eee;
+        background: #fff;
+      }
+      .sa-contact .form-control:focus,
+      .sa-contact .form-select:focus {
+        border-color: var(--sa-orange, #ff8c00);
+        box-shadow: 0 0 0 .25rem rgba(255,140,0,.25);
+      }
+      .sa-contact .form-check-input:checked {
+        background-color: var(--sa-orange, #ff8c00);
+        border-color: var(--sa-orange, #ff8c00);
+      }
+      .sa-contact .spinner-border { display: none; }
+      .sa-contact [aria-busy="true"] .spinner-border { display: inline-block; }
+
+      /* Segmented control for contact method */
+      .sa-contact .sa-seg .btn {
+        border-radius: 999px;
+        padding: .45rem .9rem;
+        box-shadow: none !important;
+      }
+      .sa-contact .btn-outline-brand {
+        background: #fff;
+        border: 1px solid #e9ecef;
+        color: #495057;
+      }
+      .sa-contact .btn-outline-brand:hover {
+        border-color: var(--sa-orange, #ff8c00);
+        color: #b55c16;
+      }
+      .sa-contact .btn-check:checked + .btn-outline-brand {
+        color: #fff;
+        background: linear-gradient(45deg, #ff8c00, #ff6347);
+        border-color: transparent;
+        box-shadow: 0 0 0 .2rem rgba(255,140,0,.22);
+      }
+
+      /* Brand-tinted alerts */
+      .sa-contact .alert { border-radius: 12px; }
+      .sa-contact .alert-success {
+        border-color: rgba(34,197,94,.35);
+        background: linear-gradient(45deg, rgba(34,197,94,.08), rgba(34,197,94,.02));
+        color: #166534;
+      }
+      .sa-contact .alert-danger {
+        border-color: rgba(239,68,68,.35);
+        background: linear-gradient(45deg, rgba(239,68,68,.08), rgba(239,68,68,.02));
+        color: #7f1d1d;
+      }
+
+      .sa-contact .honeypot { position: absolute; left: -9999px; top: -9999px; }
+      .sa-contact .char-count { color: #6b7280; font-size: .85rem; }
+      .sa-contact .char-count.warn { color: #b55c16; }
+      .sa-contact .char-count.danger { color: #ff6347; }
+    </style>
+
+    <script>
+      (() => {
+        const form = document.getElementById('contactForm');
+        if (!form) return;
+
+        const btn = document.getElementById('submitBtn');
+        const alertBox = document.getElementById('formAlert');
+        const hp = form.querySelector('input[name="website"]'); // honeypot
+
+        const fields = {
+          name: document.getElementById('name'),
+          email: document.getElementById('email'),
+          phone: document.getElementById('phone'),
+          subject: document.getElementById('subject'),
+          reason: document.getElementById('reason'),
+          partySize: document.getElementById('partySize'),
+          resDate: document.getElementById('resDate'),
+          resTime: document.getElementById('resTime'),
+          bestTime: document.getElementById('bestTime'),
+          hear: document.getElementById('hear'),
+          attachment: document.getElementById('attachment'),
+          message: document.getElementById('message'),
+          consent: document.getElementById('consent'),
+          pageUrl: document.getElementById('cf_page_url'),
+          referrer: document.getElementById('cf_referrer')
+        };
+
+        const errs = {
+          name: document.getElementById('err-name'),
+          email: document.getElementById('err-email'),
+          phone: document.getElementById('err-phone'),
+          subject: document.getElementById('err-subject'),
+          reason: document.getElementById('err-reason'),
+          partySize: document.getElementById('err-partySize'),
+          resDate: document.getElementById('err-resDate'),
+          resTime: document.getElementById('err-resTime'),
+          attachment: document.getElementById('err-attachment'),
+          message: document.getElementById('err-message'),
+          consent: document.getElementById('err-consent')
+        };
+
+        const resWrap = document.getElementById('reservationFields');
+        const msgCountEl = document.getElementById('msgCount');
+        const phoneHelp = document.getElementById('phoneHelp');
+
+        const getContactMethod = () => (form.querySelector('input[name="contactMethod"]:checked')?.value || 'email');
+
+        // Inject context
+        fields.pageUrl.value = window.location.href;
+        fields.referrer.value = document.referrer || '';
+
+        // Ensure reservation date can't be in the past
+        const todayStr = new Date().toISOString().split('T')[0];
+        if (fields.resDate) fields.resDate.min = todayStr;
+
+        // Toggle reservation fields
+        const toggleReservation = () => {
+          const show = fields.reason.value === 'reservation';
+          resWrap.classList.toggle('d-none', !show);
+          resWrap.setAttribute('aria-hidden', String(!show));
+          ['partySize', 'resDate', 'resTime'].forEach(k => {
+            if (fields[k]) fields[k].toggleAttribute('required', show);
+          });
+        };
+
+        // Toggle phone requirement based on preferred method
+        const togglePhoneRequirement = () => {
+          const needPhone = getContactMethod() === 'phone';
+          fields.phone.toggleAttribute('required', needPhone);
+          phoneHelp.textContent = needPhone
+            ? 'Required if you prefer a phone call.'
+            : 'Optional. Digits, spaces, +, -, ().';
+          if (!needPhone) {
+            // Clear any previous phone error
+            clearError(fields.phone, errs.phone);
+          }
+        };
+
+        // Char counter
+        const updateCount = () => {
+          const len = fields.message.value.length;
+          msgCountEl.textContent = len;
+          msgCountEl.parentElement.classList.toggle('warn', len >= 1800 && len < 2000);
+          msgCountEl.parentElement.classList.toggle('danger', len >= 2000);
+        };
+
+        const setAlert = (type, msg) => {
+          alertBox.className = `alert alert-${type}`;
+          alertBox.textContent = msg;
+        };
+        const clearAlert = () => {
+          alertBox.className = 'alert d-none';
+          alertBox.textContent = '';
+        };
+        const setError = (el, errEl, msg) => {
+          el?.setAttribute('aria-invalid', 'true');
+          el?.classList.add('is-invalid');
+          if (errEl) errEl.textContent = msg || '';
+        };
+        const clearError = (el, errEl) => {
+          el?.removeAttribute('aria-invalid');
+          el?.classList.remove('is-invalid');
+          if (errEl) errEl.textContent = '';
+        };
+        const setBusy = (busy) => {
+          btn.setAttribute('aria-busy', String(busy));
+          btn.disabled = busy;
+        };
+
+        // Validate attachment size/type
+        const validateFile = () => {
+          const f = fields.attachment?.files?.[0];
+          if (!f) { clearError(fields.attachment, errs.attachment); return true; }
+          const okSize = f.size <= 5 * 1024 * 1024; // 5MB
+          if (!okSize) {
+            setError(fields.attachment, errs.attachment, 'File is too large (max 5 MB).');
+            return false;
+          }
+          clearError(fields.attachment, errs.attachment);
+          return true;
+        };
+
+        const validate = () => {
+          let ok = true;
+          clearAlert();
+
+          // Name
+          const nameVal = fields.name.value.trim();
+          if (!nameVal) { setError(fields.name, errs.name, 'Please enter your name.'); ok = false; }
+          else if (nameVal.length < 2) { setError(fields.name, errs.name, 'Name must be at least 2 characters.'); ok = false; }
+          else { clearError(fields.name, errs.name); }
+
+          // Email
+          if (!fields.email.value.trim()) { setError(fields.email, errs.email, 'Please enter your email.'); ok = false; }
+          else if (!fields.email.checkValidity()) { setError(fields.email, errs.email, 'Please enter a valid email address.'); ok = false; }
+          else { clearError(fields.email, errs.email); }
+
+          // Preferred contact -> phone required?
+          if (getContactMethod() === 'phone') {
+            const phoneVal = fields.phone.value.trim();
+            if (!phoneVal) { setError(fields.phone, errs.phone, 'Please enter your phone number.'); ok = false; }
+            else if (!fields.phone.checkValidity()) { setError(fields.phone, errs.phone, 'Please enter a valid phone number.'); ok = false; }
+            else { clearError(fields.phone, errs.phone); }
+          } else {
+            const phoneVal = fields.phone.value.trim();
+            if (phoneVal && !fields.phone.checkValidity()) { setError(fields.phone, errs.phone, 'Please enter a valid phone number.'); ok = false; }
+            else { clearError(fields.phone, errs.phone); }
+          }
+
+          // Subject
+          const subj = fields.subject.value.trim();
+          if (!subj) { setError(fields.subject, errs.subject, 'Please enter a subject.'); ok = false; }
+          else if (subj.length < 2) { setError(fields.subject, errs.subject, 'Subject is too short.'); ok = false; }
+          else { clearError(fields.subject, errs.subject); }
+
+          // Reason
+          if (!fields.reason.value) { setError(fields.reason, errs.reason, 'Please select a reason.'); ok = false; }
+          else { clearError(fields.reason, errs.reason); }
+
+          // Reservation specifics
+          if (fields.reason.value === 'reservation') {
+            const party = parseInt(fields.partySize.value, 10);
+            if (!(party >= 1 && party <= 20)) { setError(fields.partySize, errs.partySize, 'Party size must be between 1 and 20.'); ok = false; }
+            else { clearError(fields.partySize, errs.partySize); }
+
+            const d = fields.resDate.value;
+            if (!d) { setError(fields.resDate, errs.resDate, 'Please choose a date.'); ok = false; }
+            else if (d < todayStr) { setError(fields.resDate, errs.resDate, 'Date cannot be in the past.'); ok = false; }
+            else { clearError(fields.resDate, errs.resDate); }
+
+            if (!fields.resTime.value) { setError(fields.resTime, errs.resTime, 'Please select a time.'); ok = false; }
+            else { clearError(fields.resTime, errs.resTime); }
+          } else {
+            ['partySize','resDate','resTime'].forEach(k => clearError(fields[k], errs[k]));
+          }
+
+          // Message
+          const msg = fields.message.value.trim();
+          if (!msg) { setError(fields.message, errs.message, 'Please write a message.'); ok = false; }
+          else if (msg.length < 10) { setError(fields.message, errs.message, 'Please provide at least 10 characters.'); ok = false; }
+          else { clearError(fields.message, errs.message); }
+
+          // Attachment
+          if (!validateFile()) ok = false;
+
+          // Consent
+          if (!fields.consent.checked) { setError(fields.consent, errs.consent, 'Please confirm you agree to be contacted.'); ok = false; }
+          else { clearError(fields.consent, errs.consent); }
+
+          // Honeypot (bot)
+          if (hp?.value) { ok = false; setAlert('danger', 'Submission blocked.'); }
+
+          return ok;
+        };
+
+        // Live behavior
+        fields.reason.addEventListener('change', () => { toggleReservation(); clearError(fields.reason, errs.reason); });
+        form.addEventListener('change', (e) => {
+          if (e.target?.name === 'contactMethod') togglePhoneRequirement();
+          if (e.target === fields.consent && fields.consent.checked) clearError(fields.consent, errs.consent);
+          if (e.target === fields.attachment) validateFile();
+        });
+        form.addEventListener('input', (e) => {
+          const t = e.target;
+          if (!t?.id) return;
+          const errEl = errs[t.id];
+          if (!errEl) return;
+
+          if (t.id === 'name' && t.value.trim().length >= 2) clearError(t, errEl);
+          if (t.id === 'email' && t.value && t.checkValidity()) clearError(t, errEl);
+          if (t.id === 'phone' && (!t.value || t.checkValidity())) clearError(t, errEl);
+          if (t.id === 'subject' && t.value.trim().length >= 2) clearError(t, errEl);
+          if (t.id === 'partySize' && t.value && t.value >= 1 && t.value <= 20) clearError(t, errEl);
+          if (t.id === 'resDate' && t.value && t.value >= todayStr) clearError(t, errEl);
+          if (t.id === 'resTime' && t.value) clearError(t, errEl);
+          if (t.id === 'message' && t.value.trim().length >= 10) clearError(t, errEl);
+          if (t.id === 'message') updateCount();
+        });
+
+        form.addEventListener('reset', () => {
+          clearAlert();
+          Object.values(fields).forEach(el => el?.classList?.remove('is-invalid'));
+          Object.values(errs).forEach(el => el.textContent = '');
+          form.querySelector('#prefEmail').checked = true;
+          togglePhoneRequirement();
+          fields.reason.value = '';
+          toggleReservation();
+          fields.message.value = '';
+          updateCount();
+        });
+
+        // Init
+        toggleReservation();
+        togglePhoneRequirement();
+        updateCount();
+
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          if (!validate()) {
+            setAlert('danger', 'Please fix the errors and try again.');
+            return;
+          }
+
+          setBusy(true);
+          setAlert('success', 'Sending…');
+
+          const endpoint = form.dataset.endpoint || form.action || window.location.href;
+          const data = new FormData(form);
+
+          try {
+            const res = await fetch(endpoint, {
+              method: 'POST',
+              body: data,
+              headers: { 'Accept': 'application/json' }
+            });
+
+            if (res.ok) {
+              setAlert('success', 'Thanks! Your message has been sent.');
+              form.reset();
+              toggleReservation();
+              togglePhoneRequirement();
+              updateCount();
+            } else {
+              const text = await res.text().catch(() => '');
+              setAlert('danger', text?.trim() || 'Something went wrong. Please try again.');
+            }
+          } catch (err) {
+            setAlert('danger', 'Network error. Please check your connection and try again.');
+          } finally {
+            setBusy(false);
+          }
+        });
+      })();
+    </script>
+  </main>
+
+  <!-- footer html  -->
+  <footer class="footer-section py-5">
+    <div class="container">
+      <div class="row gy-4">
+
+        <!-- About / Logo -->
+        <div class="col-lg-4 col-md-6 text-center text-md-start">
+          <h3 class="footer-logo">Salted Amber</h3>
+          <p>Where taste meets elegance. Delight in gourmet dishes crafted with passion and the finest ingredients.</p>
+          <div class="contact-info mt-3">
+            <p>📍 123 Gourmet Street, Paris, France</p>
+            <p>📞 +33 1 23 45 67 89</p>
+            <p>✉️ contact@saltedamber.com</p>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="col-lg-2 col-md-6 text-center text-md-start">
+          <h5 class="footer-title">Quick Links</h5>
+          <ul class="list-unstyled quick-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="menu.html">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Social Media -->
+        <div class="col-lg-2 col-md-6 text-center text-md-start">
+          <h5 class="footer-title">Follow Us</h5>
+          <div class="social-links-vertical d-flex flex-column gap-3">
+            <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-whatsapp"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+          </div>
+        </div>
+
+        <!-- Newsletter -->
+        <div class="col-lg-4 col-md-6 text-center text-md-start">
+          <h5 class="footer-title">Newsletter</h5>
+          <p>Sign up for updates & exclusive offers!</p>
+          <form class="d-flex flex-column flex-sm-row gap-2" onsubmit="event.preventDefault()">
+            <input type="email" class="form-control" placeholder="Your Email">
+            <button class="btn btn-footer" type="submit">Subscribe</button>
+          </form>
+        </div>
+
+      </div>
+
+      <hr class="my-4">
+
+      <div class="text-center small">
+        &copy; 2025 Salted Amber. All rights reserved.
+      </div>
+    </div>
+  </footer>
+  <div class="modal fade" id="orderModal" tabindex="-1" aria-labelledby="orderModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="orderModalLabel">Order now</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <div class="modal-body">
+          <!-- Step indicator -->
+          <div class="order-steps">
+            <div class="step active" data-step="1"><span class="circle">1</span> Menu</div>
+            <div class="line"></div>
+            <div class="step" data-step="2"><span class="circle">2</span> Payment</div>
+            <div class="line"></div>
+            <div class="step" data-step="3"><span class="circle">3</span> Delivery</div>
+            <div class="line"></div>
+            <div class="step" data-step="4"><span class="circle">4</span> Review</div>
+          </div>
+
+          <!-- Step 1: Menu -->
+          <section id="step-menu" class="step-pane">
+            <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+              <div class="order-search flex-grow-1" style="max-width: 420px;">
+                <i class="fa-solid fa-magnifying-glass" style="color:#ff8c00"></i>
+                <input id="orderSearchInput" type="search" placeholder="Search dishes...">
+              </div>
+            </div>
+
+            <div class="row g-3">
+              <div class="col-lg-8">
+                <div id="orderMenuList" class="order-menu-grid"></div>
+              </div>
+              <div class="col-lg-4">
+                <aside class="order-cart">
+                  <h5>Your cart</h5>
+                  <div id="orderCartEmpty" class="order-cart-empty">No items yet.</div>
+                  <ul id="orderCartItems" class="order-cart-list"></ul>
+                  <div class="order-total">
+                    <span>Total</span>
+                    <span id="orderCartTotal">$0.00</span>
+                  </div>
+                  <div class="d-flex gap-2">
+                    <button class="btn btn-outline-secondary" id="orderCartClear" disabled>Clear</button>
+                  </div>
+                </aside>
+              </div>
+            </div>
+          </section>
+
+          <!-- Step 2: Payment -->
+          <section id="step-payment" class="step-pane d-none">
+            <h5 class="mb-3">Choose payment method</h5>
+            <div class="list-group">
+              <label class="list-group-item d-flex align-items-center gap-2">
+                <input class="form-check-input" type="radio" name="payMethod" value="online">
+                <span>Online (UPI / Card)</span>
+              </label>
+              <label class="list-group-item d-flex align-items-center gap-2">
+                <input class="form-check-input" type="radio" name="payMethod" value="bank">
+                <span>Bank transfer</span>
+              </label>
+            </div>
+          </section>
+
+          <!-- Step 3: Delivery -->
+          <section id="step-delivery" class="step-pane d-none">
+            <h5 class="mb-3">Choose delivery option</h5>
+            <div class="list-group">
+              <label class="list-group-item d-flex align-items-center gap-2">
+                <input class="form-check-input" type="radio" name="deliveryMethod" value="hand">
+                <span>Hand-to-hand (Pickup at counter)</span>
+              </label>
+              <label class="list-group-item d-flex align-items-center gap-2">
+                <input class="form-check-input" type="radio" name="deliveryMethod" value="ride">
+                <span>Ride delivery (to your address)</span>
+              </label>
+            </div>
+          </section>
+
+          <!-- Step 4: Review -->
+          <section id="step-review" class="step-pane d-none">
+            <h5 class="mb-2">Review your order</h5>
+            <div id="orderReviewList" class="mb-2"></div>
+            <div class="d-flex align-items-center justify-content-between">
+              <strong>Total</strong>
+              <strong id="orderReviewTotal">$0.00</strong>
+            </div>
+            <hr>
+            <div><strong>Payment:</strong> <span id="orderReviewPay">—</span></div>
+            <div><strong>Delivery:</strong> <span id="orderReviewDelivery">—</span></div>
+          </section>
+        </div>
+
+        <div class="modal-footer d-flex justify-content-between">
+          <button class="btn btn-outline-secondary" id="orderPrev" disabled>Back</button>
+          <div class="d-flex gap-2">
+            <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button class="btn btn-order" id="orderNext" disabled>OK & Continue</button>
+            <button class="btn btn-order d-none" id="orderPlace">Place order</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // Dummy submission: prevent real submit, show alert, then close modal
+    document.getElementById('loginForm')?.addEventListener('submit', function(e){
+      e.preventDefault();
+      alert('Signed in (demo)');
+      const modalEl = document.getElementById('loginModal');
+      const modal = bootstrap.Modal.getInstance(modalEl) || new bootstrap.Modal(modalEl);
+      modal.hide();
+    });
+
+    // Dummy submission: prevent real submit, show alert, then close modal
+    document.getElementById('signupForm')?.addEventListener('submit', function(e){
+      e.preventDefault();
+      alert('Account created (demo)');
+      const modalEl = document.getElementById('signupModal');
+      const modal = bootstrap.Modal.getInstance(modalEl) || new bootstrap.Modal(modalEl);
+      modal.hide();
+    });
+  </script>
+  <script>
+    // 16 dishes (first 4 reuse your signature dish images)
+    const MENU_ITEMS = [
+      { id:'amberjack', name:'Citrus‑cured Amberjack', price:16, img:'images/1 img featured dishes.jpg', desc:'Charred oranges, fennel pollen, cold‑pressed olive oil.' },
+      { id:'sourdough', name:'Hearth Sourdough', price:8, img:'images/2 img featured dishes.jpg', desc:'Wild starter, blistered crust, smoked sea‑salt butter.' },
+      { id:'carrots', name:'Ember Carrots', price:12, img:'images/3 img featured dishes.jpg', desc:'Tahini, dukkah, preserved lemon, garden herbs.' },
+      { id:'prawns', name:'Charred Day‑Boat Prawns', price:18, img:'images/4 img featured dishes.jpg', desc:'Garlic‑chili oil, lemon ash, warm herb drizzle.' },
+
+      { id:'oysters', name:'Shucked Oysters (½ doz)', price:19, img:'images/desert 1 img.avif', desc:'Mignonette, citrus.' },
+      { id:'octopus', name:'Grilled Octopus', price:21, img:'images/desert 2 img.jpg', desc:'Smoked paprika, lemon.' },
+      { id:'branzino', name:'Wood‑fired Branzino', price:24, img:'images/drink img 2.jpg', desc:'Herbs, charred lemon.' },
+      { id:'skewers', name:'Hearth Veg Skewers', price:11, img:'images/desert 4 img.jpg', desc:'Seasonal vegetables.' },
+      { id:'greens', name:'Market Greens', price:10, img:'images/drink 8 img.jpg', desc:'Herbs, vinaigrette.' },
+      { id:'steak', name:'Charred Flat Iron', price:25, img:'images/galery 9 img.jpg', desc:'Brown butter jus.' },
+      { id:'pizza', name:'Hearth Margherita', price:14, img:'images/gallery 1 img.jpg', desc:'Tomato, basil.' },
+      { id:'pasta', name:'Smoked Tomato Pasta', price:13, img:'images/gallery 10 img.jpg', desc:'Basil, parmesan.' },
+      { id:'burger', name:'Hearth Burger', price:15, img:'images/gallery 11 img.jpg', desc:'Smoked cheddar.' },
+      { id:'cheesecake', name:'Baked Cheesecake', price:8, img:'images/gallery 3rd img.jpg', desc:'Citrus compote.' },
+      { id:'dessert', name:'Smoked Honey Panna Cotta', price:9, img:'images/gallery 5 img.jpg', desc:'Charred citrus.' },
+      { id:'spritz', name:'Smoked Citrus Spritz', price:11, img:'images/gallery 5 img.jpg', desc:'Citrus, bubbles, smoke.' }
+    ];
+
+    const cart = {}; // { id: qty }
+    let menuRendered = false;
+    let step = 1;
+
+    const $ = sel => document.querySelector(sel);
+    const $$ = sel => [...document.querySelectorAll(sel)];
+    const fmt = n => '$' + n.toFixed(2);
+
+    function renderMenu() {
+      if (menuRendered) return;
+      const list = $('#orderMenuList');
+      list.innerHTML = MENU_ITEMS.map(item => `
+        <article class="order-card" data-id="${item.id}">
+          <div class="img"><img src="${item.img}" alt="${item.name}"></div>
+          <div class="info">
+            <h5>${item.name} <span class="order-price">${fmt(item.price)}</span></h5>
+            <p>${item.desc}</p>
+            <div class="order-actions">
+              <button class="btn btn-sm btn-login order-add" data-action="add">Add</button>
+              <div class="qty-control" data-qty hidden>
+                <button class="order-dec" data-action="dec" aria-label="Decrease">−</button>
+                <span class="q" aria-live="polite">0</span>
+                <button class="order-inc" data-action="inc" aria-label="Increase">+</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join('');
+      MENU_ITEMS.forEach(i => updateCard(i.id));
+      menuRendered = true;
+    }
+
+    function updateCard(id) {
+      const card = document.querySelector(`.order-card[data-id="${id}"]`);
+      if (!card) return;
+      const qtyWrap = card.querySelector('[data-qty]');
+      const addBtn = card.querySelector('.order-add');
+      const qEl = card.querySelector('.q');
+      const q = cart[id] || 0;
+      if (q > 0) {
+        addBtn.hidden = true;
+        qtyWrap.hidden = false;
+        qEl.textContent = q;
+        card.style.borderColor = '#ff8c00';
+        card.style.boxShadow = '0 0 0 3px rgba(255,140,0,.12)';
+      } else {
+        addBtn.hidden = false;
+        qtyWrap.hidden = true;
+        qEl.textContent = 0;
+        card.style.borderColor = '#eee';
+        card.style.boxShadow = 'none';
+      }
+    }
+
+    function updateCartUI() {
+      const list = $('#orderCartItems');
+      const empty = $('#orderCartEmpty');
+      const totalEl = $('#orderCartTotal');
+
+      const entries = Object.entries(cart);
+      const hasItems = entries.length > 0;
+
+      if (!hasItems) {
+        list.innerHTML = '';
+        empty.style.display = '';
+        totalEl.textContent = '$0.00';
+        $('#orderCartClear').disabled = true;
+      } else {
+        empty.style.display = 'none';
+        let total = 0;
+        list.innerHTML = entries.map(([id, qty]) => {
+          const item = MENU_ITEMS.find(i => i.id === id);
+          const line = item.price * qty; total += line;
+          return `
+            <li class="order-cart-item" data-id="${id}">
+              <div>
+                <div class="name">${item.name}</div>
+                <div class="line">${qty} × ${fmt(item.price)}</div>
+              </div>
+              <div><strong>${fmt(line)}</strong></div>
+              <button class="order-remove" data-remove="${id}" aria-label="Remove ${item.name}">Remove</button>
+            </li>
+          `;
+        }).join('');
+        totalEl.textContent = fmt(total);
+        $('#orderCartClear').disabled = false;
+      }
+      updateNav(); // enable/disable Next based on cart
+    }
+
+    function showStep(n) {
+      step = n;
+      // panes
+      ['menu','payment','delivery','review'].forEach((k, i) => {
+        const pane = document.getElementById(`step-${k}`);
+        if (!pane) return;
+        pane.classList.toggle('d-none', (i+1) !== step);
+      });
+      // header steps
+      $$('.order-steps .step').forEach((el, i) => {
+        el.classList.toggle('active', (i+1) === step);
+        el.classList.toggle('done', (i+1) < step);
+      });
+      // footer buttons
+      updateNav();
+      if (step === 4) renderReview();
+    }
+
+    function updateNav() {
+      const prevBtn = $('#orderPrev');
+      const nextBtn = $('#orderNext');
+      const placeBtn = $('#orderPlace');
+      prevBtn.disabled = (step === 1);
+
+      // Default: show Next, hide Place
+      nextBtn.classList.remove('d-none');
+      placeBtn.classList.add('d-none');
+
+      if (step === 1) {
+        nextBtn.textContent = 'OK & Continue';
+        nextBtn.disabled = Object.keys(cart).length === 0;
+      } else if (step === 2) {
+        nextBtn.textContent = 'Continue';
+        const pay = document.querySelector('input[name="payMethod"]:checked');
+        nextBtn.disabled = !pay;
+      } else if (step === 3) {
+        nextBtn.textContent = 'Review';
+        const del = document.querySelector('input[name="deliveryMethod"]:checked');
+        nextBtn.disabled = !del;
+      } else if (step === 4) {
+        nextBtn.classList.add('d-none');
+        placeBtn.classList.remove('d-none');
+      }
+    }
+
+    function renderReview() {
+      const entries = Object.entries(cart);
+      const list = $('#orderReviewList');
+      const total = entries.reduce((s, [id, qty]) => {
+        const item = MENU_ITEMS.find(i => i.id === id);
+        return s + item.price * qty;
+      }, 0);
+      list.innerHTML = entries.map(([id, qty]) => {
+        const item = MENU_ITEMS.find(i => i.id === id);
+        return `<div class="d-flex align-items-center justify-content-between"><span>${item.name} × ${qty}</span><strong>${fmt(item.price * qty)}</strong></div>`;
+      }).join('') || '<div class="text-muted">No items.</div>';
+      $('#orderReviewTotal').textContent = fmt(total);
+
+      const pay = document.querySelector('input[name="payMethod"]:checked')?.value;
+      const del = document.querySelector('input[name="deliveryMethod"]:checked')?.value;
+      $('#orderReviewPay').textContent = pay === 'online' ? 'Online (UPI/Card)' : (pay === 'bank' ? 'Bank transfer' : '—');
+      $('#orderReviewDelivery').textContent = del === 'hand' ? 'Hand-to-hand (Pickup)' : (del === 'ride' ? 'Ride delivery' : '—');
+    }
+
+    // Bootstrap modal events
+    const orderModalEl = document.getElementById('orderModal');
+    orderModalEl.addEventListener('shown.bs.modal', () => {
+      renderMenu();
+      showStep(1);
+      updateCartUI();
+    });
+
+    // Menu interactions: Add/Inc/Dec
+    orderModalEl.addEventListener('click', (e) => {
+      const card = e.target.closest('.order-card');
+      const rm = e.target.closest('[data-remove]');
+      if (rm) {
+        const id = rm.getAttribute('data-remove');
+        delete cart[id];
+        updateCard(id); updateCartUI();
+        return;
+      }
+      if (!card) return;
+      const id = card.getAttribute('data-id');
+      const act = e.target.getAttribute('data-action');
+      if (!act) return;
+
+      if (act === 'add' || act === 'inc') {
+        cart[id] = (cart[id] || 0) + 1;
+        updateCard(id); updateCartUI();
+      } else if (act === 'dec') {
+        if (cart[id]) cart[id] = Math.max(0, cart[id] - 1);
+        if (cart[id] === 0) delete cart[id];
+        updateCard(id); updateCartUI();
+      }
+    });
+
+    // Search filter
+    $('#orderSearchInput')?.addEventListener('input', (e) => {
+      const term = e.target.value.trim().toLowerCase();
+      document.querySelectorAll('#orderMenuList .order-card').forEach(card => {
+        const name = card.querySelector('h5').textContent.toLowerCase();
+        const desc = card.querySelector('p').textContent.toLowerCase();
+        card.style.display = (name.includes(term) || desc.includes(term)) ? '' : 'none';
+      });
+    });
+
+    // Clear cart
+    $('#orderCartClear')?.addEventListener('click', () => {
+      Object.keys(cart).forEach(k => delete cart[k]);
+      document.querySelectorAll('.order-card[data-id]').forEach(c => updateCard(c.getAttribute('data-id')));
+      updateCartUI();
+    });
+
+    // Step nav
+    $('#orderPrev')?.addEventListener('click', () => {
+      if (step > 1) showStep(step - 1);
+    });
+    $('#orderNext')?.addEventListener('click', () => {
+      if (step === 1 && Object.keys(cart).length === 0) return;
+      if (step === 2 && !document.querySelector('input[name="payMethod"]:checked')) return;
+      if (step === 3 && !document.querySelector('input[name="deliveryMethod"]:checked')) return;
+      showStep(step + 1);
+    });
+
+    // Enable Next when selecting radios
+    document.addEventListener('change', (e) => {
+      if (e.target.name === 'payMethod' || e.target.name === 'deliveryMethod') updateNav();
+    });
+
+    // Place order (demo)
+    $('#orderPlace')?.addEventListener('click', () => {
+      const total = $('#orderReviewTotal').textContent;
+      const pay = $('#orderReviewPay').textContent;
+      const del = $('#orderReviewDelivery').textContent;
+      alert(`Demo order placed!\nTotal: ${total}\nPayment: ${pay}\nDelivery: ${del}`);
+      // Reset for demo
+      Object.keys(cart).forEach(k => delete cart[k]);
+      const modal = bootstrap.Modal.getInstance(orderModalEl);
+      modal?.hide();
+    });
+  </script>
+</body>
+</html>

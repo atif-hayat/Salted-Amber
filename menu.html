@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Menu | Salted Amber Restaurant</title>
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* css for nav bar  */
+      body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+.navbar{
+  opacity: 0.8;
+}
+    /* Navbar styling */
+    .navbar-nav .nav-link {
+      font-size: 1.1rem;
+      padding: 0.5rem 1rem;
+      transition: color 0.2s;
+    }
+    .navbar-nav .nav-link:hover {
+      color: #ff8c00 ; /* Bootstrap primary color */
+    }
+ .navbar-brand {
+  font-weight: 700;
+  font-style: italic;
+  font-size: 1.6rem;
+  color: #d2691e;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+  letter-spacing: 1px;
+}
+    .navbar-brand:hover {
+      color: #b55c16;
+      text-decoration: none;
+    }
+    /* Buttons */
+    .btn-custom {
+      font-size: 1rem;
+      padding: 0.4rem 0.9rem;
+      transition: opacity 0.2s;
+    }
+    .btn-custom:hover {
+      opacity: 0.85;
+    }
+    /* Login */
+.btn-login {
+  background-color: #ff8c00;
+  color: #fff;
+  border: none;
+  transition: all 0.3s;
+}
+.btn-login:hover {
+  background-color: #ff6347;
+  transform: scale(1.05);
+}
+/* Sign Up */
+.btn-signup {
+  background: linear-gradient(45deg, #ff6347, #ff8c00);
+  color: #fff;
+  border: none;
+  transition: all 0.3s;
+ 
+
+
+}
+.btn-signup:hover {
+  background:linear-gradient(45deg, #ff8c00, #ff6347);
+  box-shadow: 0 0 12px rgba(255,99,71,0.6);
+  transform: translateY(-2px);
+}
+
+/* Order Now */
+.btn-order {
+  background-color: #28a745;
+  color: #fff;
+  border: none;
+  transition: all 0.3s;
+}
+.btn-order:hover {
+  background-color:#218838;
+  transform: scale(1.1);
+}
+/* Navbar spacing on large screens */
+@media (min-width: 992px) {
+  .navbar-nav {
+    gap: 1.5rem; /* This creates space between menu items */
+  }
+  .d-flex.align-items-center {
+    gap: 1rem; /* This creates space between the buttons */
+  }
+}
+/* end of navbar css  */
+/* footer css starts here  */
+/* Map Card */
+.map-card {
+  max-width: 900px;
+  background: rgba(255,255,255,0.95);
+  border-radius: 20px;
+  padding: 10px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Neon Gradient Glowing Border */
+.map-card::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 22px;
+  background: linear-gradient(45deg, #ff00ff, #00ffff, #ffcc00, #ff3300, #00ff00, #ff00ff);
+  background-size: 400% 400%;
+  animation: neonGlow 6s linear infinite;
+  z-index: -1;
+}
+
+/* Animated Background Pattern */
+.map-bg-pattern {
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  background-image: url('https://www.transparenttextures.com/patterns/cubes.png');
+  opacity: 0.1;
+  z-index: -1;
+}
+
+/* Floating Pin Animation */
+.map-pin {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: floatPin 2s ease-in-out infinite;
+  z-index: 2;
+}
+@keyframes floatPin {
+  0% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(-10px); }
+  100% { transform: translateX(-50%) translateY(0); }
+}
+
+/* Neon Glow Animation */
+@keyframes neonGlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Button */
+.btn-map {
+  background: linear-gradient(45deg, #ff8c00, #ff6347);
+  color: #fff;
+  font-weight: 700;
+  padding: 12px 36px;
+  border-radius: 40px;
+  box-shadow: 0 8px 25px rgba(255,100,50,0.6);
+  border: none;
+  transition: all 0.3s ease;
+  font-size: 1.1rem;
+}
+.btn-map:hover {
+  background: linear-gradient(45deg, #ff6347, #ff8c00);
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 12px 35px rgba(255,120,40,0.8);
+}
+
+/* Responsive Map */
+@media (max-width: 992px) {
+  .map-card iframe {
+    height: 300px;
+  }
+}
+@media (max-width: 576px) {
+  .map-card iframe {
+    height: 220px;
+  }
+}
+.footer-section {
+  background: linear-gradient(135deg, #fffaf0, #fef6ec);
+  color: #444;
+  border-top: 5px solid #ff8c00;
+  border-radius: 20px 20px 0 0;
+}
+
+/* Logo */
+.footer-logo {
+  font-family: 'Georgia', serif;
+  font-weight: 900;
+  font-size: 2rem;
+  color: #d2691e;
+}
+
+/* Footer Titles */
+.footer-title {
+  font-family: 'Georgia', serif;
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: #d2691e;
+  margin-bottom: 1rem;
+}
+
+/* Links */
+.footer-section a {
+  color: #444;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+.footer-section a:hover {
+  color: #ff6347;
+  transform: translateX(3px);
+}
+
+/* Quick Links List */
+.quick-links li {
+  margin-bottom: 0.5rem;
+}
+
+/* Social Links Vertical (just icons, no background) */
+/* Elegant Vertical Footer Icons */
+.social-links-vertical a {
+  font-size: 1.8rem; /* decent size */
+  color: #d2691e; /* matches your logo color */
+  margin-bottom: 10px; /* vertical spacing */
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+/* Subtle underline glow on hover */
+.social-links-vertical a::after {
+  content: '';
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  bottom: -5px;
+  left: 0;
+  background: linear-gradient(90deg, #ff8c00, #ff6347);
+  transition: width 0.3s ease;
+}
+
+.social-links-vertical a:hover::after {
+  width: 100%;
+}
+
+.social-links-vertical a:hover {
+  color: #ff6347; /* hover color change */
+  transform: translateX(5px);
+}
+
+/* Newsletter Input */
+.footer-section input.form-control {
+  border-radius: 50px;
+  border: 1px solid #ff8c00;
+  padding: 10px 20px;
+  box-shadow: 0 4px 10px rgba(255,140,50,0.2);
+  transition: all 0.3s ease;
+}
+.footer-section input.form-control:focus {
+  outline: none;
+  border-color: #ff6347;
+  box-shadow: 0 6px 15px rgba(255,100,50,0.4);
+}
+
+/* Newsletter Button */
+.btn-footer {
+  background: linear-gradient(45deg, #ff8c00, #ff6347);
+  color: #fff;
+  border-radius: 50px;
+  border: none;
+  font-weight: 700;
+  padding: 10px 28px;
+  box-shadow: 0 6px 20px rgba(255,140,50,0.5);
+  transition: all 0.3s ease;
+}
+.btn-footer:hover {
+  background: linear-gradient(45deg, #ff6347, #ff8c00);
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 10px 30px rgba(255,140,50,0.7);
+}
+/* Copyright Text */
+.footer-section .text-center.small {
+  margin-top: 10px;  /* reduce space above */
+  margin-bottom: 0;  /* remove extra bottom space */
+}
+.footer-section {
+  position: relative; /* already present */
+  padding-bottom: 10px; /* reduce space at bottom */
+}
+
+.footer-section .text-center.small {
+  position: absolute;
+  bottom: 20px; /* adjust as needed */
+  left: 0;
+  width: 100%;
+  margin: 0;
+}
+
+/* Responsive */
+@media(max-width: 768px) {
+  .footer-section .row > div {
+    text-align: center !important;
+  }
+  .social-links-vertical {
+    flex-direction: row !important;
+    justify-content: center;
+    gap: 15px;
+  }
+}
+/* -------------------- MENU CARDS -------------------- */
+.menu-card {
+  border: none;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  position: relative;
+}
+
+.menu-card img {
+  height: 220px;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.menu-card:hover {
+  transform: translateY(-12px);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.25);
+}
+
+.menu-card:hover img {
+  transform: scale(1.15) rotate(1deg);
+}
+
+/* Content */
+.menu-card .card-body {
+  padding: 1.2rem;
+}
+
+.menu-card h5 {
+  font-weight: 600;
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+  color: #333;
+}
+
+.menu-card p {
+  font-size: 0.95rem;
+  color: #666;
+  margin-bottom: 1rem;
+  min-height: 40px;
+}
+
+/* Price Badge */
+.menu-card .price {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: linear-gradient(135deg, #ff512f, #dd2476);
+  color: #fff;
+  font-weight: bold;
+  padding: 6px 14px;
+  border-radius: 30px;
+  font-size: 14px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.25);
+  animation: pulseBadge 2s infinite;
+}
+
+@keyframes pulseBadge {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.1); opacity: 0.9; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* -------------------- FILTER BUTTONS -------------------- */
+.btn-group {
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.btn-group .btn {
+  border-radius: 30px !important;
+  padding: 10px 22px;
+  font-weight: 500;
+  border: 2px solid transparent;
+  transition: all 0.35s ease;
+  background: #f8f9fa;
+}
+
+.btn-group .btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+/* Active button styles */
+.btn-group .btn.active {
+  color: #fff;
+  transform: scale(1.1);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+}
+
+/* Custom category colors */
+/* Default buttons */
+[data-filter] {
+  border-radius: 30px;
+  padding: 0.5rem 1.2rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+}
+
+/* Hover preview glow */
+[data-filter]:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 12px rgba(0,0,0,0.2);
+}
+
+/* Active buttons (already glowing styles from before) */
+[data-filter].active {
+  color: #fff !important;
+  border: none;
+  position: relative;
+  overflow: hidden;
+  animation: glowPulse 2s infinite alternate;
+}
+
+/* Starters - Green/Blue glow */
+[data-filter="starters"].active {
+  background: linear-gradient(45deg, #43e97b, #38f9d7);
+  box-shadow: 0 0 15px rgba(67, 233, 123, 0.6), 0 0 30px rgba(56, 249, 215, 0.5);
+}
+
+/* Main Course - Orange/Gold glow */
+[data-filter="main"].active {
+  background: linear-gradient(45deg, #ff9966, #ff5e62);
+  box-shadow: 0 0 15px rgba(255, 153, 102, 0.6), 0 0 30px rgba(255, 94, 98, 0.5);
+}
+
+/* Desserts - Pink/Purple glow */
+[data-filter="desserts"].active {
+  background: linear-gradient(45deg, #f093fb, #f5576c);
+  box-shadow: 0 0 15px rgba(240, 147, 251, 0.6), 0 0 30px rgba(245, 87, 108, 0.5);
+}
+
+/* Drinks - Blue glow */
+[data-filter="drinks"].active {
+  background: linear-gradient(45deg, #36d1dc, #5b86e5);
+  box-shadow: 0 0 15px rgba(54, 209, 220, 0.6), 0 0 30px rgba(91, 134, 229, 0.5);
+}
+
+/* All - Rainbow glow */
+[data-filter="all"].active {
+  background: linear-gradient(45deg, #ff9a9e, #fad0c4, #fad390, #a1c4fd, #c2e9fb);
+  background-size: 300% 300%;
+  animation: rainbow 6s infinite alternate, glowPulse 2s infinite alternate;
+  box-shadow: 0 0 20px rgba(255, 160, 190, 0.7), 0 0 40px rgba(161, 196, 253, 0.6);
+}
+
+/* Shine effect */
+[data-filter].active::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  
+  background: linear-gradient(
+    120deg,
+    rgba(255,255,255,0.2) 0%,
+    rgba(255,255,255,0.6) 50%,
+    rgba(255,255,255,0.2) 100%
+  );
+  transform: rotate(25deg);
+  animation: shineMove 3s infinite linear;
+}
+
+/* Animations */
+@keyframes glowPulse {
+  from { transform: scale(1); }
+  to { transform: scale(1.05); }
+}
+
+@keyframes shineMove {
+  from { transform: translateX(-100%) rotate(25deg); }
+  to { transform: translateX(100%) rotate(25deg); }
+}
+
+@keyframes rainbow {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+[data-filter].active {
+  color: #fff !important;
+  border: none;
+  position: relative;
+  overflow: hidden;
+  animation: glowPulse 2s infinite alternate;
+  transform: scale(1.1);
+  border-radius: 50px;   /* ✅ pill shape */
+  padding: 0.6rem 1.5rem; /* ✅ more premium spacing */
+  font-weight: 700;      /* ✅ bolder text */
+  letter-spacing: 1px;   /* ✅ stylish spacing */
+}
+/* Order Now modal (menu, steps, cart) */
+#orderModal .modal-dialog { max-width: 1100px; }
+#orderModal .modal-header {
+  background: linear-gradient(45deg, #ff8c00, #ff6347);
+  color: #fff;
+}
+.order-steps { display:flex; align-items:center; gap:.6rem; margin-bottom: .8rem; }
+.order-steps .step { display:flex; align-items:center; gap:.5rem; color:#6b7280; font-weight:600; }
+.order-steps .circle { width:28px; height:28px; border-radius:50%; display:grid; place-items:center; background:#eee; color:#555; font-weight:800; }
+.order-steps .step.active .circle { background:#ff8c00; color:#fff; }
+.order-steps .step.done .circle { background:#28a745; color:#fff; }
+.order-steps .line { flex:1; height:2px; background:#eee; }
+
+.order-search { background:#fff; border:1px solid #eee; border-radius:12px; padding:.5rem .7rem; display:flex; align-items:center; gap:.5rem; }
+.order-search input { border:0; outline:0; width:100%; }
+
+.order-menu-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.9rem; }
+@media (max-width:700px){ .order-menu-grid { grid-template-columns:1fr; } }
+
+.order-card { display:grid; grid-template-columns:110px 1fr; gap:.7rem; border:1px solid #eee; border-radius:14px; overflow:hidden; background:#fff; }
+.order-card .img { min-height:90px; background:#f6f6f6; }
+.order-card img { width:100%; height:100%; object-fit:cover; display:block; }
+.order-card .info { padding:.7rem; display:grid; gap:.35rem; }
+.order-card h5 { margin:0; display:flex; align-items:baseline; justify-content:space-between; gap:.5rem; }
+.order-price { color:#d2691e; font-weight:700; }
+.order-card p { margin:0; color:#6b7280; }
+.order-actions { display:flex; align-items:center; gap:.5rem; }
+
+.qty-control { display:inline-flex; align-items:center; gap:.5rem; border:1px solid #eee; border-radius:10px; padding:.25rem; background:#fff2e6; }
+.qty-control button { width:28px; height:28px; border-radius:8px; border:1px solid #eee; background:#fff; cursor:pointer; color:#ff8c00; font-weight:800; line-height:1; }
+.qty-control .q { min-width:1.25rem; text-align:center; font-weight:700; }
+
+.order-cart { border:1px solid #eee; border-radius:14px; padding:.8rem; background:#fff; display:grid; gap:.6rem; align-content:start; }
+.order-cart h5 { margin:0; }
+.order-cart-empty { color:#6b7280; }
+.order-cart-list { list-style:none; padding:0; margin:0; display:grid; gap:.5rem; }
+.order-cart-item { display:grid; grid-template-columns:1fr auto auto; gap:.5rem; align-items:center; }
+.order-cart-item .name { font-weight:600; }
+.order-cart-item .line { color:#6b7280; font-size:.9rem; }
+.order-remove { background:transparent; border:0; color:#ff8c00; cursor:pointer; font-weight:700; }
+.order-total { display:flex; align-items:center; justify-content:space-between; font-weight:800; border-top:1px dashed #eee; padding-top:.6rem; }
+
+.step-pane { margin-top:.6rem; }
+
+  </style>
+</head>
+<body>
+    <!-- start of nav  -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm sticky-top">
+  <div class="container-fluid">
+    <!-- Restaurant Name -->
+    <a class="navbar-brand" href="#">Salted Amber</a>
+    <!-- Toggler for mobile -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarContent">  
+      <!-- Left menu -->
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="menu.html">Menu</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">More</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#">Gallery</a></li>
+            <li><a class="dropdown-item" href="#">Events</a></li>
+            <li><a class="dropdown-item" href="#">Reviews</a></li>
+          </ul>
+        </li>
+      </ul>
+      <!-- Right side buttons -->
+      <div class="d-flex align-items-center gap-2">
+  <a href="#" class="btn btn-login btn-custom" data-bs-toggle="modal" data-bs-target="#loginModal">
+  Login
+</a>
+<a href="#" class="btn btn-signup btn-custom" data-bs-toggle="modal" data-bs-target="#signupModal">
+  Sign Up
+</a>
+<a href="#" class="btn btn-order btn-custom" data-bs-toggle="modal" data-bs-target="#orderModal">
+  Order Now
+</a>
+</div>
+    </div>
+  </div>
+</nav>
+<!-- Menu Section with Filters -->
+<section class="py-5">
+  <div class="container text-center">
+    <h2 class="mb-4">Our Menu</h2>
+
+    <!-- Filter Buttons -->
+    <div class="btn-group mb-5" role="group">
+      <button class="btn btn-outline-dark active" data-filter="all">All</button>
+      <button class="btn btn-outline-dark" data-filter="starters">Starters</button>
+      <button class="btn btn-outline-dark" data-filter="main">Main Course</button>
+      <button class="btn btn-outline-dark" data-filter="desserts">Specials</button>
+      <button class="btn btn-outline-dark" data-filter="drinks">Discounted</button>
+    </div>
+
+    <!-- Menu Grid -->
+    <div class="row g-4" id="menuItems">
+      <!-- Starters -->
+      <div class="col-sm-6 col-md-4 col-lg-3 menu-item starters">
+        <div class="card menu-card">
+          <img src="images/1 img featured dishes.jpg" class="card-img-top" alt="Soup">
+          <div class="card-body">
+            <h5>Truffle burger</h5>
+            <p>Warm, creamy soup with freshness.</p>
+            <div class="price">$18</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-md-4 col-lg-3 menu-item starters">
+        <div class="card menu-card">
+          <img src="images/2 img featured dishes.jpg" class="card-img-top" alt="Garlic Bread">
+          <div class="card-body">
+            <h5>Grill fish</h5>
+            <p>Crunchy with garlic butter.</p>
+            <div class="price">$22</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Course -->
+      <div class="col-sm-6 col-md-4 col-lg-3 menu-item main">
+        <div class="card menu-card">
+          <img src="images/3 img featured dishes.jpg" class="card-img-top" alt="Pizza">
+          <div class="card-body">
+            <h5>Grilled Ribeye Steak</h5>
+            <p>Classic delight with mozzarella & basil.</p>
+            <div class="price">$20</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-md-4 col-lg-3 menu-item main">
+        <div class="card menu-card">
+          <img src="images/4 img featured dishes.jpg" class="card-img-top" alt="Burger">
+          <div class="card-body">
+            <h5>American food</h5>
+            <p>Juicy chicken patty topped with cheese.</p>
+            <div class="price">$30</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Desserts -->
+      <div class="col-sm-6 col-md-4 col-lg-3 menu-item desserts">
+        <div class="card menu-card">
+          <img src="images/gallery 3rd img.jpg" class="card-img-top" alt="Cake">
+          <div class="card-body">
+            <h5>Fast food</h5>
+            <p>Rich and moist sauce.</p>
+            <div class="price">$13.99</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-md-4 col-lg-3 menu-item desserts">
+        <div class="card menu-card">
+          <img src="images/gallery 3 img.jpg" class="card-img-top" alt="Ice Cream">
+          <div class="card-body">
+            <h5>Asian beef</h5>
+            <p>Smooth and juicy taste.</p>
+            <div class="price">$35.99</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Drinks -->
+      <div class="col-sm-6 col-md-4 col-lg-3 menu-item drinks">
+        <div class="card menu-card">
+          <img src="images/gallery 2 img.jpg" class="card-img-top" alt="Coffee">
+          <div class="card-body">
+            <h5>Desi mutton</h5>
+            <p>Freshly brewed with rich aroma.</p>
+            <div class="price">$20.99</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-md-4 col-lg-3 menu-item drinks">
+        <div class="card menu-card">
+          <img src="images/gallery 1 img.jpg" class="card-img-top" alt="Juice">
+          <div class="card-body">
+            <h5>Roasted chicken</h5>
+            <p>Refreshing fresh taste and spicy.</p>
+            <div class="price">$23.49</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row g-4" id="menuItems">
+      <!-- Starters -->
+      <div class="col-sm-6 col-md-4 col-lg-3 menu-item starters">
+        <div class="card menu-card">
+          <img src="images/img 5 featured dishes.webp" class="card-img-top" alt="Soup">
+          <div class="card-body">
+            <h5>American chicken</h5>
+            <p>Warm, creamy soup with fresh tomatoes.</p>
+            <div class="price">$45.99</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-md-4 col-lg-3 menu-item starters">
+        <div class="card menu-card">
+          <img src="images/drink img 3.webp" class="card-img-top" alt="Garlic Bread">
+          <div class="card-body">
+            <h5>Garlic Bread</h5>
+            <p>Crunchy bread with garlic butter.</p>
+            <div class="price">$4.49</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Course -->
+      <div class="col-sm-6 col-md-4 col-lg-3 menu-item main">
+        <div class="card menu-card">
+          <img src="images/drink img 4.jpg" class="card-img-top" alt="Pizza">
+          <div class="card-body">
+            <h5>Margherita Pizza</h5>
+            <p>Classic delight with mozzarella & basil.</p>
+            <div class="price">$12.99</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-md-4 col-lg-3 menu-item main">
+        <div class="card menu-card">
+          <img src="images/drink img 5.webp" class="card-img-top" alt="Burger">
+          <div class="card-body">
+            <h5>Cheese Burger</h5>
+            <p>Juicy beef patty topped with cheese.</p>
+            <div class="price">$9.99</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Desserts -->
+      <div class="col-sm-6 col-md-4 col-lg-3 menu-item desserts">
+        <div class="card menu-card">
+          <img src="images/drink img 6.jpg" class="card-img-top" alt="Cake">
+          <div class="card-body">
+            <h5>Chocolate Cake</h5>
+            <p>Rich and moist chocolate delight.</p>
+            <div class="price">$6.99</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-md-4 col-lg-3 menu-item desserts">
+        <div class="card menu-card">
+          <img src="images/drink img 7.jpg" class="card-img-top" alt="Ice Cream">
+          <div class="card-body">
+            <h5>Vanilla Ice Cream</h5>
+            <p>Smooth and creamy vanilla flavor.</p>
+            <div class="price">$3.99</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Drinks -->
+      <div class="col-sm-6 col-md-4 col-lg-3 menu-item drinks">
+        <div class="card menu-card">
+          <img src="images/drink 8 img.jpg" class="card-img-top" alt="Coffee">
+          <div class="card-body">
+            <h5>Hot Coffee</h5>
+            <p>Freshly brewed with rich aroma.</p>
+            <div class="price">$2.99</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-md-4 col-lg-3 menu-item drinks">
+        <div class="card menu-card">
+          <img src="images/galery 9 img.jpg" class="card-img-top" alt="Juice">
+          <div class="card-body">
+            <h5>Orange Juice</h5>
+            <p>Refreshing fresh orange squeeze.</p>
+            <div class="price">$3.49</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row g-4" id="menuItems">
+      <!-- Starters -->
+      <div class="col-sm-6 col-md-4 col-lg-3 menu-item starters">
+        <div class="card menu-card">
+          <img src="images/desert 4 img.jpg" class="card-img-top" alt="Soup">
+          <div class="card-body">
+            <h5>Tomato Soup</h5>
+            <p>Warm, creamy soup with fresh tomatoes.</p>
+            <div class="price">$5.99</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-md-4 col-lg-3 menu-item starters">
+        <div class="card menu-card">
+          <img src="images/desert 3 img.jpg" class="card-img-top" alt="Garlic Bread">
+          <div class="card-body">
+            <h5>Garlic Bread</h5>
+            <p>Crunchy bread with garlic butter.</p>
+            <div class="price">$4.49</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Course -->
+      <div class="col-sm-6 col-md-4 col-lg-3 menu-item main">
+        <div class="card menu-card">
+          <img src="images/desert 2 img.jpg" class="card-img-top" alt="Pizza">
+          <div class="card-body">
+            <h5>Margherita Pizza</h5>
+            <p>Classic delight with mozzarella & basil.</p>
+            <div class="price">$12.99</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-md-4 col-lg-3 menu-item main">
+        <div class="card menu-card">
+          <img src="images/desert 1 img.avif" class="card-img-top" alt="Burger">
+          <div class="card-body">
+            <h5>Cheese Burger</h5>
+            <p>Juicy beef patty topped with cheese.</p>
+            <div class="price">$9.99</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Desserts -->
+      <div class="col-sm-6 col-md-4 col-lg-3 menu-item desserts">
+        <div class="card menu-card">
+          <img src="images/gallery 5 img.jpg" class="card-img-top" alt="Cake">
+          <div class="card-body">
+            <h5>Chocolate Cake</h5>
+            <p>Rich and moist chocolate delight.</p>
+            <div class="price">$6.99</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-md-4 col-lg-3 menu-item desserts">
+        <div class="card menu-card">
+          <img src="images/gallery 10 img.jpg" class="card-img-top" alt="Ice Cream">
+          <div class="card-body">
+            <h5>Vanilla Ice Cream</h5>
+            <p>Smooth and creamy vanilla flavor.</p>
+            <div class="price">$3.99</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Drinks -->
+      <div class="col-sm-6 col-md-4 col-lg-3 menu-item drinks">
+        <div class="card menu-card">
+          <img src="images/gallery 11 img.jpg" class="card-img-top" alt="Coffee">
+          <div class="card-body">
+            <h5>Hot Coffee</h5>
+            <p>Freshly brewed with rich aroma.</p>
+            <div class="price">$2.99</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-md-4 col-lg-3 menu-item drinks">
+        <div class="card menu-card">
+          <img src="images/drink img 2.jpg" class="card-img-top" alt="Juice">
+          <div class="card-body">
+            <h5>Orange Juice</h5>
+            <p>Refreshing fresh orange squeeze.</p>
+            <div class="price">$3.49</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="map-section py-5">
+  <div class="container">
+    <h2 class="text-center mb-4 section-title">📍 Find Us</h2>
+    <p class="text-center lead mb-4">
+      Visit <strong>Salted Amber</strong> in the heart of Paris for a culinary experience you'll never forget.
+    </p>
+
+    <div class="map-card mx-auto position-relative">
+      <!-- Animated Background Pattern -->
+      <div class="map-bg-pattern"></div>
+
+      <!-- Floating Pin -->
+      <div class="map-pin">
+        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="#ff6347" class="bi bi-geo-alt-fill" viewBox="0 0 16 16">
+          <path d="M12 6a6 6 0 1 0-12 0c0 3 6 10 6 10s6-7 6-10zM8 8a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/>
+        </svg>
+      </div>
+
+      <!-- Map iframe -->
+      <iframe 
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2624.99932762897!2d2.292292615674815!3d48.858373979287834!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47e66fdd12c1abed%3A0x1234567890abcdef!2sSalted%20Amber%20Restaurant!5e0!3m2!1sen!2sfr!4v1694000000000!5m2!1sen!2sfr" 
+        width="100%" 
+        height="350" 
+        style="border:0; border-radius:20px; filter: contrast(1.1) brightness(0.95);" 
+        allowfullscreen="" 
+        loading="lazy">
+      </iframe>
+
+      <!-- Get Directions Button -->
+      <div class="map-cta text-center mt-3">
+        <a href="https://www.google.com/maps/dir/?api=1&destination=48.8584,2.2945" 
+           target="_blank" 
+           class="btn btn-map">
+          🚗 Get Directions
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- footer html  -->
+ <!-- Font Awesome CDN -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-Q5zq3drh3d3O9u3vFZj1K5R1Zp3b1IFC3hUShQF7Bw6bUODh91RF/4kxqsuXhG8Jr0QwKbnru6++W8DQ/H+P0g==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+ <!-- Footer -->
+<footer class="footer-section py-5">
+  <div class="container">
+    <div class="row gy-4">
+
+      <!-- About / Logo -->
+      <div class="col-lg-4 col-md-6 text-center text-md-start">
+        <h3 class="footer-logo">Salted Amber</h3>
+        <p>Where taste meets elegance. Delight in gourmet dishes crafted with passion and the finest ingredients.</p>
+        <div class="contact-info mt-3">
+          <p>📍 123 Gourmet Street, Paris, France</p>
+          <p>📞 +33 1 23 45 67 89</p>
+          <p>✉️ contact@saltedamber.com</p>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="col-lg-2 col-md-6 text-center text-md-start">
+        <h5 class="footer-title">Quick Links</h5>
+        <ul class="list-unstyled quick-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="menu.html">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Social Media -->
+      <div class="col-lg-2 col-md-6 text-center text-md-start">
+        <h5 class="footer-title">Follow Us</h5>
+        <div class="social-links-vertical d-flex flex-column gap-3">
+          <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-whatsapp"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+
+      <!-- Newsletter -->
+      <div class="col-lg-4 col-md-6 text-center text-md-start">
+        <h5 class="footer-title">Newsletter</h5>
+        <p>Sign up for updates & exclusive offers!</p>
+        <form class="d-flex flex-column flex-sm-row gap-2" onsubmit="event.preventDefault()">
+          <input type="email" class="form-control" placeholder="Your Email">
+          <button class="btn btn-footer" type="submit">Subscribe</button>
+        </form>
+      </div>
+
+    </div>
+
+    <hr class="my-4">
+
+    <div class="text-center small">
+      &copy; 2025 Salted Amber. All rights reserved.
+    </div>
+  </div>
+</footer>
+<!-- Order Modal (Menu -> Payment -> Delivery -> Review) -->
+<div class="modal fade" id="orderModal" tabindex="-1" aria-labelledby="orderModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="orderModalLabel">Order now</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Step indicator -->
+        <div class="order-steps">
+          <div class="step active" data-step="1"><span class="circle">1</span> Menu</div>
+          <div class="line"></div>
+          <div class="step" data-step="2"><span class="circle">2</span> Payment</div>
+          <div class="line"></div>
+          <div class="step" data-step="3"><span class="circle">3</span> Delivery</div>
+          <div class="line"></div>
+          <div class="step" data-step="4"><span class="circle">4</span> Review</div>
+        </div>
+
+        <!-- Step 1: Menu -->
+        <section id="step-menu" class="step-pane">
+          <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+            <div class="order-search flex-grow-1" style="max-width: 420px;">
+              <i class="fa-solid fa-magnifying-glass" style="color:#ff8c00"></i>
+              <input id="orderSearchInput" type="search" placeholder="Search dishes...">
+            </div>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-lg-8">
+              <div id="orderMenuList" class="order-menu-grid"></div>
+            </div>
+            <div class="col-lg-4">
+              <aside class="order-cart">
+                <h5>Your cart</h5>
+                <div id="orderCartEmpty" class="order-cart-empty">No items yet.</div>
+                <ul id="orderCartItems" class="order-cart-list"></ul>
+                <div class="order-total">
+                  <span>Total</span>
+                  <span id="orderCartTotal">$0.00</span>
+                </div>
+                <div class="d-flex gap-2">
+                  <button class="btn btn-outline-secondary" id="orderCartClear" disabled>Clear</button>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </section>
+
+        <!-- Step 2: Payment -->
+        <section id="step-payment" class="step-pane d-none">
+          <h5 class="mb-3">Choose payment method</h5>
+          <div class="list-group">
+            <label class="list-group-item d-flex align-items-center gap-2">
+              <input class="form-check-input" type="radio" name="payMethod" value="online">
+              <span>Online (UPI / Card)</span>
+            </label>
+            <label class="list-group-item d-flex align-items-center gap-2">
+              <input class="form-check-input" type="radio" name="payMethod" value="bank">
+              <span>Bank transfer</span>
+            </label>
+          </div>
+        </section>
+
+        <!-- Step 3: Delivery -->
+        <section id="step-delivery" class="step-pane d-none">
+          <h5 class="mb-3">Choose delivery option</h5>
+          <div class="list-group">
+            <label class="list-group-item d-flex align-items-center gap-2">
+              <input class="form-check-input" type="radio" name="deliveryMethod" value="hand">
+              <span>Hand-to-hand (Pickup at counter)</span>
+            </label>
+            <label class="list-group-item d-flex align-items-center gap-2">
+              <input class="form-check-input" type="radio" name="deliveryMethod" value="ride">
+              <span>Ride delivery (to your address)</span>
+            </label>
+          </div>
+        </section>
+
+        <!-- Step 4: Review -->
+        <section id="step-review" class="step-pane d-none">
+          <h5 class="mb-2">Review your order</h5>
+          <div id="orderReviewList" class="mb-2"></div>
+          <div class="d-flex align-items-center justify-content-between">
+            <strong>Total</strong>
+            <strong id="orderReviewTotal">$0.00</strong>
+          </div>
+          <hr>
+          <div><strong>Payment:</strong> <span id="orderReviewPay">—</span></div>
+          <div><strong>Delivery:</strong> <span id="orderReviewDelivery">—</span></div>
+        </section>
+      </div>
+
+      <div class="modal-footer d-flex justify-content-between">
+        <button class="btn btn-outline-secondary" id="orderPrev" disabled>Back</button>
+        <div class="d-flex gap-2">
+          <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button class="btn btn-order" id="orderNext" disabled>OK & Continue</button>
+          <button class="btn btn-order d-none" id="orderPlace">Place order</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Login Modal (dummy) -->
+<div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header border-0" style="border-top: 4px solid var(--sa-orange, #ff8c00);">
+        <h5 class="modal-title" id="loginModalLabel">Login</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <p class="text-muted mb-3">Demo only — form won’t submit.</p>
+        <form id="loginForm">
+          <div class="mb-3">
+            <label class="form-label" for="loginEmail">Email</label>
+            <input class="form-control" type="email" id="loginEmail" placeholder="you@example.com" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="loginPass">Password</label>
+            <input class="form-control" type="password" id="loginPass" placeholder="••••••••" required>
+          </div>
+          <div class="d-flex justify-content-end gap-2">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+            <!-- Uses your orange login style -->
+            <button type="submit" class="btn btn-login">Sign in</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Signup Modal (dummy) -->
+<div class="modal fade" id="signupModal" tabindex="-1" aria-labelledby="signupModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header border-0" style="border-top: 4px solid var(--sa-tomato, #ff6347);">
+        <h5 class="modal-title" id="signupModalLabel">Create account</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <p class="text-muted mb-3">Demo only — form won’t submit.</p>
+        <form id="signupForm">
+          <div class="mb-3">
+            <label class="form-label" for="signupName">Full name</label>
+            <input class="form-control" type="text" id="signupName" placeholder="Your name" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="signupEmail">Email</label>
+            <input class="form-control" type="email" id="signupEmail" placeholder="you@example.com" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="signupPass">Password</label>
+            <input class="form-control" type="password" id="signupPass" placeholder="Create a password" required>
+          </div>
+          <div class="d-flex justify-content-end gap-2">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+            <!-- Uses your gradient signup style -->
+            <button type="submit" class="btn btn-signup">Sign up</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- JS for Filtering -->
+<script>
+  document.querySelectorAll("[data-filter]").forEach(button => {
+    button.addEventListener("click", () => {
+      const filter = button.getAttribute("data-filter");
+
+      // Active button styling
+      document.querySelectorAll("[data-filter]").forEach(btn => btn.classList.remove("active"));
+      button.classList.add("active");
+
+      // Filter logic
+      document.querySelectorAll(".menu-item").forEach(item => {
+        if (filter === "all" || item.classList.contains(filter)) {
+          item.style.display = "block";
+        } else {
+          item.style.display = "none";
+        }
+      });
+    });
+  });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Dummy submission: prevent real submit, show alert, then close modal
+  document.getElementById('loginForm')?.addEventListener('submit', function(e){
+    e.preventDefault();
+    alert('Signed in (demo)');
+    const modalEl = document.getElementById('loginModal');
+    const modal = bootstrap.Modal.getInstance(modalEl) || new bootstrap.Modal(modalEl);
+    modal.hide();
+  });
+</script>
+<script>
+  // Dummy submission: prevent real submit, show alert, then close modal
+  document.getElementById('signupForm')?.addEventListener('submit', function(e){
+    e.preventDefault();
+    alert('Account created (demo)');
+    const modalEl = document.getElementById('signupModal');
+    const modal = bootstrap.Modal.getInstance(modalEl) || new bootstrap.Modal(modalEl);
+    modal.hide();
+  });
+</script>
+<script>
+  // Dummy submission: prevent real submit, show alert, then close modal
+  document.getElementById('signupForm')?.addEventListener('submit', function(e){
+    e.preventDefault();
+    alert('Account created (demo)');
+    const modalEl = document.getElementById('signupModal');
+    const modal = bootstrap.Modal.getInstance(modalEl) || new bootstrap.Modal(modalEl);
+    modal.hide();
+  });
+</script>
+<script>
+  // 16 dishes (first 4 reuse your signature dish images)
+  const MENU_ITEMS = [
+    { id:'amberjack', name:'Citrus‑cured Amberjack', price:16, img:'images/1 img featured dishes.jpg', desc:'Charred oranges, fennel pollen, cold‑pressed olive oil.' },
+    { id:'sourdough', name:'Hearth Sourdough', price:8, img:'images/2 img featured dishes.jpg', desc:'Wild starter, blistered crust, smoked sea‑salt butter.' },
+    { id:'carrots', name:'Ember Carrots', price:12, img:'images/3 img featured dishes.jpg', desc:'Tahini, dukkah, preserved lemon, garden herbs.' },
+    { id:'prawns', name:'Charred Day‑Boat Prawns', price:18, img:'images/4 img featured dishes.jpg', desc:'Garlic‑chili oil, lemon ash, warm herb drizzle.' },
+
+    { id:'oysters', name:'Shucked Oysters (½ doz)', price:19, img:'images/desert 1 img.avif', desc:'Mignonette, citrus.' },
+    { id:'octopus', name:'Grilled Octopus', price:21, img:'images/desert 2 img.jpg', desc:'Smoked paprika, lemon.' },
+    { id:'branzino', name:'Wood‑fired Branzino', price:24, img:'images/drink img 2.jpg', desc:'Herbs, charred lemon.' },
+    { id:'skewers', name:'Hearth Veg Skewers', price:11, img:'images/desert 4 img.jpg', desc:'Seasonal vegetables.' },
+    { id:'greens', name:'Market Greens', price:10, img:'images/drink 8 img.jpg', desc:'Herbs, vinaigrette.' },
+    { id:'steak', name:'Charred Flat Iron', price:25, img:'images/galery 9 img.jpg', desc:'Brown butter jus.' },
+    { id:'pizza', name:'Hearth Margherita', price:14, img:'images/gallery 1 img.jpg', desc:'Tomato, basil.' },
+    { id:'pasta', name:'Smoked Tomato Pasta', price:13, img:'images/gallery 10 img.jpg', desc:'Basil, parmesan.' },
+    { id:'burger', name:'Hearth Burger', price:15, img:'images/gallery 11 img.jpg', desc:'Smoked cheddar.' },
+    { id:'cheesecake', name:'Baked Cheesecake', price:8, img:'images/gallery 3rd img.jpg', desc:'Citrus compote.' },
+    { id:'dessert', name:'Smoked Honey Panna Cotta', price:9, img:'images/gallery 5 img.jpg', desc:'Charred citrus.' },
+    { id:'spritz', name:'Smoked Citrus Spritz', price:11, img:'images/gallery 5 img.jpg', desc:'Citrus, bubbles, smoke.' }
+  ];
+
+  const cart = {}; // { id: qty }
+  let menuRendered = false;
+  let step = 1;
+
+  const $ = sel => document.querySelector(sel);
+  const $$ = sel => [...document.querySelectorAll(sel)];
+  const fmt = n => '$' + n.toFixed(2);
+
+  function renderMenu() {
+    if (menuRendered) return;
+    const list = $('#orderMenuList');
+    list.innerHTML = MENU_ITEMS.map(item => `
+      <article class="order-card" data-id="${item.id}">
+        <div class="img"><img src="${item.img}" alt="${item.name}"></div>
+        <div class="info">
+          <h5>${item.name} <span class="order-price">${fmt(item.price)}</span></h5>
+          <p>${item.desc}</p>
+          <div class="order-actions">
+            <button class="btn btn-sm btn-login order-add" data-action="add">Add</button>
+            <div class="qty-control" data-qty hidden>
+              <button class="order-dec" data-action="dec" aria-label="Decrease">−</button>
+              <span class="q" aria-live="polite">0</span>
+              <button class="order-inc" data-action="inc" aria-label="Increase">+</button>
+            </div>
+          </div>
+        </div>
+      </article>
+    `).join('');
+    MENU_ITEMS.forEach(i => updateCard(i.id));
+    menuRendered = true;
+  }
+
+  function updateCard(id) {
+    const card = document.querySelector(`.order-card[data-id="${id}"]`);
+    if (!card) return;
+    const qtyWrap = card.querySelector('[data-qty]');
+    const addBtn = card.querySelector('.order-add');
+    const qEl = card.querySelector('.q');
+    const q = cart[id] || 0;
+    if (q > 0) {
+      addBtn.hidden = true;
+      qtyWrap.hidden = false;
+      qEl.textContent = q;
+      card.style.borderColor = '#ff8c00';
+      card.style.boxShadow = '0 0 0 3px rgba(255,140,0,.12)';
+    } else {
+      addBtn.hidden = false;
+      qtyWrap.hidden = true;
+      qEl.textContent = 0;
+      card.style.borderColor = '#eee';
+      card.style.boxShadow = 'none';
+    }
+  }
+
+  function updateCartUI() {
+    const list = $('#orderCartItems');
+    const empty = $('#orderCartEmpty');
+    const totalEl = $('#orderCartTotal');
+
+    const entries = Object.entries(cart);
+    const hasItems = entries.length > 0;
+
+    if (!hasItems) {
+      list.innerHTML = '';
+      empty.style.display = '';
+      totalEl.textContent = '$0.00';
+      $('#orderCartClear').disabled = true;
+    } else {
+      empty.style.display = 'none';
+      let total = 0;
+      list.innerHTML = entries.map(([id, qty]) => {
+        const item = MENU_ITEMS.find(i => i.id === id);
+        const line = item.price * qty; total += line;
+        return `
+          <li class="order-cart-item" data-id="${id}">
+            <div>
+              <div class="name">${item.name}</div>
+              <div class="line">${qty} × ${fmt(item.price)}</div>
+            </div>
+            <div><strong>${fmt(line)}</strong></div>
+            <button class="order-remove" data-remove="${id}" aria-label="Remove ${item.name}">Remove</button>
+          </li>
+        `;
+      }).join('');
+      totalEl.textContent = fmt(total);
+      $('#orderCartClear').disabled = false;
+    }
+    updateNav(); // enable/disable Next based on cart
+  }
+
+  function showStep(n) {
+    step = n;
+    // panes
+    ['menu','payment','delivery','review'].forEach((k, i) => {
+      const pane = document.getElementById(`step-${k}`);
+      if (!pane) return;
+      pane.classList.toggle('d-none', (i+1) !== step);
+    });
+    // header steps
+    $$('.order-steps .step').forEach((el, i) => {
+      el.classList.toggle('active', (i+1) === step);
+      el.classList.toggle('done', (i+1) < step);
+    });
+    // footer buttons
+    updateNav();
+    if (step === 4) renderReview();
+  }
+
+  function updateNav() {
+    const prevBtn = $('#orderPrev');
+    const nextBtn = $('#orderNext');
+    const placeBtn = $('#orderPlace');
+    prevBtn.disabled = (step === 1);
+
+    // Default: show Next, hide Place
+    nextBtn.classList.remove('d-none');
+    placeBtn.classList.add('d-none');
+
+    if (step === 1) {
+      nextBtn.textContent = 'OK & Continue';
+      nextBtn.disabled = Object.keys(cart).length === 0;
+    } else if (step === 2) {
+      nextBtn.textContent = 'Continue';
+      const pay = document.querySelector('input[name="payMethod"]:checked');
+      nextBtn.disabled = !pay;
+    } else if (step === 3) {
+      nextBtn.textContent = 'Review';
+      const del = document.querySelector('input[name="deliveryMethod"]:checked');
+      nextBtn.disabled = !del;
+    } else if (step === 4) {
+      nextBtn.classList.add('d-none');
+      placeBtn.classList.remove('d-none');
+    }
+  }
+
+  function renderReview() {
+    const entries = Object.entries(cart);
+    const list = $('#orderReviewList');
+    const total = entries.reduce((s, [id, qty]) => {
+      const item = MENU_ITEMS.find(i => i.id === id);
+      return s + item.price * qty;
+    }, 0);
+    list.innerHTML = entries.map(([id, qty]) => {
+      const item = MENU_ITEMS.find(i => i.id === id);
+      return `<div class="d-flex align-items-center justify-content-between"><span>${item.name} × ${qty}</span><strong>${fmt(item.price * qty)}</strong></div>`;
+    }).join('') || '<div class="text-muted">No items.</div>';
+    $('#orderReviewTotal').textContent = fmt(total);
+
+    const pay = document.querySelector('input[name="payMethod"]:checked')?.value;
+    const del = document.querySelector('input[name="deliveryMethod"]:checked')?.value;
+    $('#orderReviewPay').textContent = pay === 'online' ? 'Online (UPI/Card)' : (pay === 'bank' ? 'Bank transfer' : '—');
+    $('#orderReviewDelivery').textContent = del === 'hand' ? 'Hand-to-hand (Pickup)' : (del === 'ride' ? 'Ride delivery' : '—');
+  }
+
+  // Bootstrap modal events
+  const orderModalEl = document.getElementById('orderModal');
+  orderModalEl.addEventListener('shown.bs.modal', () => {
+    renderMenu();
+    showStep(1);
+    updateCartUI();
+  });
+
+  // Menu interactions: Add/Inc/Dec
+  orderModalEl.addEventListener('click', (e) => {
+    const card = e.target.closest('.order-card');
+    const rm = e.target.closest('[data-remove]');
+    if (rm) {
+      const id = rm.getAttribute('data-remove');
+      delete cart[id];
+      updateCard(id); updateCartUI();
+      return;
+    }
+    if (!card) return;
+    const id = card.getAttribute('data-id');
+    const act = e.target.getAttribute('data-action');
+    if (!act) return;
+
+    if (act === 'add' || act === 'inc') {
+      cart[id] = (cart[id] || 0) + 1;
+      updateCard(id); updateCartUI();
+    } else if (act === 'dec') {
+      if (cart[id]) cart[id] = Math.max(0, cart[id] - 1);
+      if (cart[id] === 0) delete cart[id];
+      updateCard(id); updateCartUI();
+    }
+  });
+
+  // Search filter
+  $('#orderSearchInput')?.addEventListener('input', (e) => {
+    const term = e.target.value.trim().toLowerCase();
+    document.querySelectorAll('#orderMenuList .order-card').forEach(card => {
+      const name = card.querySelector('h5').textContent.toLowerCase();
+      const desc = card.querySelector('p').textContent.toLowerCase();
+      card.style.display = (name.includes(term) || desc.includes(term)) ? '' : 'none';
+    });
+  });
+
+  // Clear cart
+  $('#orderCartClear')?.addEventListener('click', () => {
+    Object.keys(cart).forEach(k => delete cart[k]);
+    document.querySelectorAll('.order-card[data-id]').forEach(c => updateCard(c.getAttribute('data-id')));
+    updateCartUI();
+  });
+
+  // Step nav
+  $('#orderPrev')?.addEventListener('click', () => {
+    if (step > 1) showStep(step - 1);
+  });
+  $('#orderNext')?.addEventListener('click', () => {
+    if (step === 1 && Object.keys(cart).length === 0) return;
+    if (step === 2 && !document.querySelector('input[name="payMethod"]:checked')) return;
+    if (step === 3 && !document.querySelector('input[name="deliveryMethod"]:checked')) return;
+    showStep(step + 1);
+  });
+
+  // Enable Next when selecting radios
+  document.addEventListener('change', (e) => {
+    if (e.target.name === 'payMethod' || e.target.name === 'deliveryMethod') updateNav();
+  });
+
+  // Place order (demo)
+  $('#orderPlace')?.addEventListener('click', () => {
+    const total = $('#orderReviewTotal').textContent;
+    const pay = $('#orderReviewPay').textContent;
+    const del = $('#orderReviewDelivery').textContent;
+    alert(`Demo order placed!\nTotal: ${total}\nPayment: ${pay}\nDelivery: ${del}`);
+    // Reset for demo
+    Object.keys(cart).forEach(k => delete cart[k]);
+    const modal = bootstrap.Modal.getInstance(orderModalEl);
+    modal?.hide();
+  });
+</script>
+</body>
+</html>
